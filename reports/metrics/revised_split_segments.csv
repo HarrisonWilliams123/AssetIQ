@@ -1,0 +1,4 @@
+dataset_split,continuous_segments,observations,median_segment_rows,largest_segment_rows,largest_segment_hours
+train,36,214850,3150.0,24690,67.98361111111112
+validation,109,429182,758.0,36599,100.77527777777777
+test,219,872916,2280.0,25980,71.53527777777778

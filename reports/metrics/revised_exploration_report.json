@@ -1,0 +1,342 @@
+{
+    "dataset": "MetroPT-3",
+    "rows": 1516948,
+    "columns": 17,
+    "column_names": [
+        "unnamed_0",
+        "timestamp",
+        "tp2",
+        "tp3",
+        "h1",
+        "dv_pressure",
+        "reservoirs",
+        "oil_temperature",
+        "motor_current",
+        "comp",
+        "dv_eletric",
+        "towers",
+        "mpg",
+        "lps",
+        "pressure_switch",
+        "oil_level",
+        "caudal_impulses"
+    ],
+    "missing_values": 0,
+    "exact_duplicate_rows": 0,
+    "invalid_timestamps": 0,
+    "duplicate_timestamp_rows": 0,
+    "originally_sorted": true,
+    "start_timestamp": "2020-02-01 00:00:00",
+    "end_timestamp": "2020-09-01 03:59:50",
+    "median_interval_seconds": 10.0,
+    "dominant_interval_seconds": 10.0,
+    "sampling_frequency_hz": 0.1,
+    "dataset_sha256": "db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24",
+    "analog_sensor_count": 7,
+    "digital_sensor_count": 8,
+    "analog_sensors": [
+        "tp2",
+        "tp3",
+        "h1",
+        "dv_pressure",
+        "reservoirs",
+        "oil_temperature",
+        "motor_current"
+    ],
+    "digital_sensors": [
+        "comp",
+        "dv_eletric",
+        "towers",
+        "mpg",
+        "lps",
+        "pressure_switch",
+        "oil_level",
+        "caudal_impulses"
+    ],
+    "unique_source_records": 1516948,
+    "duplicate_source_records": 0,
+    "non_finite_sensor_values": 0,
+    "binary_validation_passed": true,
+    "gap_threshold_seconds": 30.0,
+    "detected_gaps": 331,
+    "largest_gap_seconds": 172918.0,
+    "digital_state_counts": {
+        "comp": {
+            "1": 1269620,
+            "0": 247328
+        },
+        "dv_eletric": {
+            "0": 1273310,
+            "1": 243638
+        },
+        "towers": {
+            "1": 1395362,
+            "0": 121586
+        },
+        "mpg": {
+            "1": 1263108,
+            "0": 253840
+        },
+        "lps": {
+            "0": 1511760,
+            "1": 5188
+        },
+        "pressure_switch": {
+            "1": 1503958,
+            "0": 12990
+        },
+        "oil_level": {
+            "1": 1371557,
+            "0": 145391
+        },
+        "caudal_impulses": {
+            "1": 1421542,
+            "0": 95406
+        }
+    },
+    "phase": "data_exploration",
+    "expected_interval_seconds": 10,
+    "continuous_segments": 364,
+    "non_standard_intervals": 179426,
+    "documented_failure_events": 4,
+    "dataset_splits": {
+        "train": {
+            "observations": 214850,
+            "start_timestamp": "2020-02-01 00:00:00",
+            "end_timestamp": "2020-02-28 23:57:08",
+            "percentage": 14.163306850333695
+        },
+        "validation": {
+            "observations": 429182,
+            "start_timestamp": "2020-03-01 04:00:09",
+            "end_timestamp": "2020-04-30 23:39:23",
+            "percentage": 28.292466188689396
+        },
+        "test": {
+            "observations": 872916,
+            "start_timestamp": "2020-05-01 12:33:38",
+            "end_timestamp": "2020-09-01 03:59:50",
+            "percentage": 57.54422696097691
+        }
+    },
+    "failure_event_coverage": [
+        {
+            "event_id": "F001",
+            "observed_records": 8657,
+            "expected_time_bins": 8635,
+            "occupied_time_bins": 8582,
+            "empty_time_bins": 53,
+            "time_bin_coverage_pct": 99.38621887666473,
+            "sampling_density_pct": 100.2547770700637,
+            "continuous_segments": 2,
+            "dataset_split": "validation"
+        },
+        {
+            "event_id": "F002",
+            "observed_records": 2360,
+            "expected_time_bins": 2341,
+            "occupied_time_bins": 2340,
+            "empty_time_bins": 1,
+            "time_bin_coverage_pct": 99.95728321230244,
+            "sampling_density_pct": 100.81161896625375,
+            "continuous_segments": 1,
+            "dataset_split": "test"
+        },
+        {
+            "event_id": "F003",
+            "observed_records": 17315,
+            "expected_time_bins": 18901,
+            "occupied_time_bins": 17164,
+            "empty_time_bins": 1737,
+            "time_bin_coverage_pct": 90.81001005237817,
+            "sampling_density_pct": 91.60890958150362,
+            "continuous_segments": 3,
+            "dataset_split": "test"
+        },
+        {
+            "event_id": "F004",
+            "observed_records": 1622,
+            "expected_time_bins": 1621,
+            "occupied_time_bins": 1609,
+            "empty_time_bins": 12,
+            "time_bin_coverage_pct": 99.25971622455275,
+            "sampling_density_pct": 100.0616903146206,
+            "continuous_segments": 2,
+            "dataset_split": "test"
+        }
+    ],
+    "modeling_constraints": [
+        "Preserve chronological partitions",
+        "Prevent windows from crossing temporal gaps",
+        "Prevent windows from crossing dataset splits",
+        "Fit preprocessing using training data only",
+        "Do not assume unreported periods are healthy",
+        "Compare global and operating-state-aware models",
+        "Evaluate documented failure events individually"
+    ],
+    "data_dictionary_created": true,
+    "strict_continuous_segments": 179427,
+    "largest_segment_observations": 36599,
+    "largest_segment_duration_minutes": 6046.516666666666,
+    "temporal_configuration": {
+        "expected_interval_seconds": 10,
+        "minimum_continuous_interval_seconds": 8,
+        "maximum_continuous_interval_seconds": 15,
+        "significant_gap_threshold_seconds": 30,
+        "timestamp_type": "TIMESTAMP_NTZ",
+        "preserve_original_timestamps": true,
+        "interpolate_missing_observations": false,
+        "prevent_cross_segment_windows": true,
+        "prevent_cross_split_windows": true,
+        "use_elapsed_time_windows": true,
+        "status": "provisional_pending_validation"
+    },
+    "revised_split_segments": [
+        {
+            "dataset_split": "train",
+            "continuous_segments": 36,
+            "observations": 214850,
+            "median_segment_rows": 3150.0,
+            "largest_segment_rows": 24690,
+            "largest_segment_hours": 67.98361111111112
+        },
+        {
+            "dataset_split": "validation",
+            "continuous_segments": 109,
+            "observations": 429182,
+            "median_segment_rows": 758.0,
+            "largest_segment_rows": 36599,
+            "largest_segment_hours": 100.77527777777777
+        },
+        {
+            "dataset_split": "test",
+            "continuous_segments": 219,
+            "observations": 872916,
+            "median_segment_rows": 2280.0,
+            "largest_segment_rows": 25980,
+            "largest_segment_hours": 71.53527777777778
+        }
+    ],
+    "window_eligibility": [
+        {
+            "dataset_split": "train",
+            "window_minutes": 1,
+            "nominal_readings": 6,
+            "total_observations": 214850,
+            "eligible_observations": 214616,
+            "eligible_percentage": 99.8910868047475
+        },
+        {
+            "dataset_split": "train",
+            "window_minutes": 5,
+            "nominal_readings": 30,
+            "total_observations": 214850,
+            "eligible_observations": 213739,
+            "eligible_percentage": 99.48289504305329
+        },
+        {
+            "dataset_split": "train",
+            "window_minutes": 15,
+            "nominal_readings": 90,
+            "total_observations": 214850,
+            "eligible_observations": 211974,
+            "eligible_percentage": 98.661391668606
+        },
+        {
+            "dataset_split": "train",
+            "window_minutes": 30,
+            "nominal_readings": 180,
+            "total_observations": 214850,
+            "eligible_observations": 209640,
+            "eligible_percentage": 97.5750523621131
+        },
+        {
+            "dataset_split": "train",
+            "window_minutes": 60,
+            "nominal_readings": 360,
+            "total_observations": 214850,
+            "eligible_observations": 205370,
+            "eligible_percentage": 95.58761926925762
+        },
+        {
+            "dataset_split": "validation",
+            "window_minutes": 1,
+            "nominal_readings": 6,
+            "total_observations": 429182,
+            "eligible_observations": 428470,
+            "eligible_percentage": 99.83410301457191
+        },
+        {
+            "dataset_split": "validation",
+            "window_minutes": 5,
+            "nominal_readings": 30,
+            "total_observations": 429182,
+            "eligible_observations": 425827,
+            "eligible_percentage": 99.21828035658532
+        },
+        {
+            "dataset_split": "validation",
+            "window_minutes": 15,
+            "nominal_readings": 90,
+            "total_observations": 429182,
+            "eligible_observations": 420365,
+            "eligible_percentage": 97.94562679702318
+        },
+        {
+            "dataset_split": "validation",
+            "window_minutes": 30,
+            "nominal_readings": 180,
+            "total_observations": 429182,
+            "eligible_observations": 412906,
+            "eligible_percentage": 96.20766947355668
+        },
+        {
+            "dataset_split": "validation",
+            "window_minutes": 60,
+            "nominal_readings": 360,
+            "total_observations": 429182,
+            "eligible_observations": 399835,
+            "eligible_percentage": 93.16210838292379
+        },
+        {
+            "dataset_split": "test",
+            "window_minutes": 1,
+            "nominal_readings": 6,
+            "total_observations": 872916,
+            "eligible_observations": 871500,
+            "eligible_percentage": 99.83778507897667
+        },
+        {
+            "dataset_split": "test",
+            "window_minutes": 5,
+            "nominal_readings": 30,
+            "total_observations": 872916,
+            "eligible_observations": 866169,
+            "eligible_percentage": 99.22707339537826
+        },
+        {
+            "dataset_split": "test",
+            "window_minutes": 15,
+            "nominal_readings": 90,
+            "total_observations": 872916,
+            "eligible_observations": 854827,
+            "eligible_percentage": 97.927750207351
+        },
+        {
+            "dataset_split": "test",
+            "window_minutes": 30,
+            "nominal_readings": 180,
+            "total_observations": 872916,
+            "eligible_observations": 839411,
+            "eligible_percentage": 96.16171544570153
+        },
+        {
+            "dataset_split": "test",
+            "window_minutes": 60,
+            "nominal_readings": 360,
+            "total_observations": 872916,
+            "eligible_observations": 811668,
+            "eligible_percentage": 92.98351731438078
+        }
+    ]
+}

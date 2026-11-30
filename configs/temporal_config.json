@@ -1,0 +1,13 @@
+{
+    "expected_interval_seconds": 10,
+    "minimum_continuous_interval_seconds": 8,
+    "maximum_continuous_interval_seconds": 15,
+    "significant_gap_threshold_seconds": 30,
+    "timestamp_type": "TIMESTAMP_NTZ",
+    "preserve_original_timestamps": true,
+    "interpolate_missing_observations": false,
+    "prevent_cross_segment_windows": true,
+    "prevent_cross_split_windows": true,
+    "use_elapsed_time_windows": true,
+    "status": "provisional_pending_validation"
+}
