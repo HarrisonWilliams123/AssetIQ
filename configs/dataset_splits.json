@@ -1,0 +1,9 @@
+{
+    "strategy": "chronological",
+    "train_end_exclusive": "2020-03-01 00:00:00",
+    "validation_end_exclusive": "2020-05-01 00:00:00",
+    "expected_interval_seconds": 10,
+    "prevent_cross_segment_windows": true,
+    "prevent_cross_split_windows": true,
+    "fit_preprocessing_on_training_only": true
+}

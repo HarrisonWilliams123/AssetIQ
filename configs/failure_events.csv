@@ -1,0 +1,5 @@
+event_id,start_time,end_time,failure_type,severity,duration_hours
+F001,2020-04-18 00:00:00,2020-04-18 23:59:00,air_leak,high_stress,23.983333333333334
+F002,2020-05-29 23:30:00,2020-05-30 06:00:00,air_leak,high_stress,6.5
+F003,2020-06-05 10:00:00,2020-06-07 14:30:00,air_leak,high_stress,52.5
+F004,2020-07-15 14:30:00,2020-07-15 19:00:00,air_leak,high_stress,4.5
