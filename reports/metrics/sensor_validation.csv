@@ -1,0 +1,16 @@
+sensor,category,dtype,is_numeric,missing_values,unique_values,minimum,maximum
+tp2,analog,float64,True,0,5257,-0.032,10.676
+tp3,analog,float64,True,0,3683,0.7300000000000004,10.302
+h1,analog,float64,True,0,2665,-0.0360000000000013,10.288
+dv_pressure,analog,float64,True,0,2257,-0.032,9.844
+reservoirs,analog,float64,True,0,3682,0.7119999999999997,10.3
+oil_temperature,analog,float64,True,0,2462,15.400000000000006,89.05000000000001
+motor_current,analog,float64,True,0,1809,0.0199999999999995,9.295
+comp,digital,float64,True,0,2,0.0,1.0
+dv_eletric,digital,float64,True,0,2,0.0,1.0
+towers,digital,float64,True,0,2,0.0,1.0
+mpg,digital,float64,True,0,2,0.0,1.0
+lps,digital,float64,True,0,2,0.0,1.0
+pressure_switch,digital,float64,True,0,2,0.0,1.0
+oil_level,digital,float64,True,0,2,0.0,1.0
+caudal_impulses,digital,float64,True,0,2,0.0,1.0

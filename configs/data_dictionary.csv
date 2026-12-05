@@ -1,0 +1,18 @@
+column_name,category,unit,description,raw_dtype,silver_dtype,nullable,model_feature,source
+source_record_id,identifier,,Original exported row identifier,int64,BIGINT,False,False,
+timestamp,temporal,,Original observation timestamp,str,TIMESTAMP_NTZ,False,False,
+tp2,analog,bar,Compressor pressure,float64,DOUBLE,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+tp3,analog,bar,Pneumatic panel pressure,float64,DOUBLE,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+h1,analog,bar,Cyclonic separator discharge pressure,float64,DOUBLE,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+dv_pressure,analog,bar,Air dryer discharge pressure,float64,DOUBLE,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+reservoirs,analog,bar,Downstream reservoir pressure,float64,DOUBLE,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+oil_temperature,analog,degrees_celsius,Compressor oil temperature,float64,DOUBLE,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+motor_current,analog,amperes,Motor electrical current,float64,DOUBLE,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+comp,digital,binary,Air intake valve control signal,float64,INT,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+dv_eletric,digital,binary,Compressor outlet valve control,float64,INT,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+towers,digital,binary,Air drying tower selection,float64,INT,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+mpg,digital,binary,Compressor intake control,float64,INT,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+lps,digital,binary,Low pressure detection,float64,INT,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+pressure_switch,digital,binary,Air dryer discharge detection,float64,INT,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+oil_level,digital,binary,Low oil level detection,float64,INT,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset
+caudal_impulses,digital,binary_observed,Airflow-related pulse signal,float64,INT,False,True,https://archive.ics.uci.edu/dataset/791/metropt%203%20dataset

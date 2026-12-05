@@ -1,0 +1,74 @@
+# AssetIQ Project Status
+
+## Current Phase
+
+Phase 1 - Data Exploration and Validation
+
+## Completed Deliverables
+
+- MetroPT-3 dataset ingestion
+- Schema and sensor validation
+- Source record validation
+- Timestamp validation
+- Exploratory data analysis
+- Compressor operating state analysis
+- Documented failure-event analysis
+- Temporal segmentation
+- Rolling-window eligibility analysis
+- Data dictionary
+- Reproducible data quality reports
+
+
+## Dataset Statistics
+
+| Metric | Value |
+|---|---:|
+| Observations | 1,516,948 |
+| Sensor features | 15 |
+| Analog sensors | 7 |
+| Digital sensors | 8 |
+| Missing values | 0 |
+| Duplicate timestamps | 0 |
+| Nominal sampling interval | 10 seconds |
+| Sampling tolerance | 8-15 seconds |
+| Continuous segments | 364 |
+| Documented failure events | 4 |
+
+## Dataset Partitions
+
+| Partition | Observations | Failure events |
+|---|---:|---:|
+| Training | 214,850 | 0 |
+| Validation | 429,182 | 1 |
+| Testing | 872,916 | 3 |
+
+## Engineering Decisions
+
+- Preserve original timestamps.
+- Preserve source record identifiers.
+- Prevent windows from crossing temporal segments.
+- Prevent windows from crossing dataset partitions.
+- Use elapsed-time rolling windows.
+- Do not interpolate across data interruptions.
+- Compare global and operating-state-aware models.
+- Evaluate documented failure events individually.
+
+## Known Limitations
+
+- Dataset is not fully labeled.
+- Unreported observations are not necessarily healthy.
+- Only four documented failure events are available.
+- Sampling intervals contain timestamp jitter.
+- Failure event F003 has incomplete telemetry coverage.
+- Early warning capability has not yet been demonstrated.
+- Full-dataset descriptive exploration was performed.
+
+## Next Phase
+
+Phase 2 - Databricks and Unity Catalog Setup
+
+- Configure Databricks workspace.
+- Create Unity Catalog storage.
+- Upload MetroPT-3 into a managed volume.
+- Validate PySpark connectivity.
+- Prepare Bronze Delta Lake ingestion.

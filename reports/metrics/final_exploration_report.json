@@ -1,0 +1,162 @@
+{
+    "dataset": "MetroPT-3",
+    "rows": 1516948,
+    "columns": 17,
+    "column_names": [
+        "unnamed_0",
+        "timestamp",
+        "tp2",
+        "tp3",
+        "h1",
+        "dv_pressure",
+        "reservoirs",
+        "oil_temperature",
+        "motor_current",
+        "comp",
+        "dv_eletric",
+        "towers",
+        "mpg",
+        "lps",
+        "pressure_switch",
+        "oil_level",
+        "caudal_impulses"
+    ],
+    "missing_values": 0,
+    "exact_duplicate_rows": 0,
+    "invalid_timestamps": 0,
+    "duplicate_timestamp_rows": 0,
+    "originally_sorted": true,
+    "start_timestamp": "2020-02-01 00:00:00",
+    "end_timestamp": "2020-09-01 03:59:50",
+    "median_interval_seconds": 10.0,
+    "dominant_interval_seconds": 10.0,
+    "sampling_frequency_hz": 0.1,
+    "dataset_sha256": "db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24",
+    "analog_sensor_count": 7,
+    "digital_sensor_count": 8,
+    "analog_sensors": [
+        "tp2",
+        "tp3",
+        "h1",
+        "dv_pressure",
+        "reservoirs",
+        "oil_temperature",
+        "motor_current"
+    ],
+    "digital_sensors": [
+        "comp",
+        "dv_eletric",
+        "towers",
+        "mpg",
+        "lps",
+        "pressure_switch",
+        "oil_level",
+        "caudal_impulses"
+    ],
+    "unique_source_records": 1516948,
+    "duplicate_source_records": 0,
+    "non_finite_sensor_values": 0,
+    "binary_validation_passed": true,
+    "gap_threshold_seconds": 30.0,
+    "detected_gaps": 331,
+    "largest_gap_seconds": 172918.0,
+    "digital_state_counts": {
+        "comp": {
+            "1": 1269620,
+            "0": 247328
+        },
+        "dv_eletric": {
+            "0": 1273310,
+            "1": 243638
+        },
+        "towers": {
+            "1": 1395362,
+            "0": 121586
+        },
+        "mpg": {
+            "1": 1263108,
+            "0": 253840
+        },
+        "lps": {
+            "0": 1511760,
+            "1": 5188
+        },
+        "pressure_switch": {
+            "1": 1503958,
+            "0": 12990
+        },
+        "oil_level": {
+            "1": 1371557,
+            "0": 145391
+        },
+        "caudal_impulses": {
+            "1": 1421542,
+            "0": 95406
+        }
+    },
+    "phase": "data_exploration",
+    "expected_interval_seconds": 10,
+    "continuous_segments": 179427,
+    "non_standard_intervals": 179426,
+    "documented_failure_events": 4,
+    "dataset_splits": {
+        "train": {
+            "observations": 214850,
+            "start_timestamp": "2020-02-01 00:00:00",
+            "end_timestamp": "2020-02-28 23:57:08",
+            "percentage": 14.163306850333695
+        },
+        "validation": {
+            "observations": 429182,
+            "start_timestamp": "2020-03-01 04:00:09",
+            "end_timestamp": "2020-04-30 23:39:23",
+            "percentage": 28.292466188689396
+        },
+        "test": {
+            "observations": 872916,
+            "start_timestamp": "2020-05-01 12:33:38",
+            "end_timestamp": "2020-09-01 03:59:50",
+            "percentage": 57.54422696097691
+        }
+    },
+    "failure_event_coverage": [
+        {
+            "event_id": "F001",
+            "observed_records": 8657,
+            "expected_records": 8635,
+            "approx_coverage_pct": 100.2547770700637,
+            "dataset_split": "validation"
+        },
+        {
+            "event_id": "F002",
+            "observed_records": 2360,
+            "expected_records": 2341,
+            "approx_coverage_pct": 100.81161896625375,
+            "dataset_split": "test"
+        },
+        {
+            "event_id": "F003",
+            "observed_records": 17315,
+            "expected_records": 18901,
+            "approx_coverage_pct": 91.60890958150362,
+            "dataset_split": "test"
+        },
+        {
+            "event_id": "F004",
+            "observed_records": 1622,
+            "expected_records": 1621,
+            "approx_coverage_pct": 100.0616903146206,
+            "dataset_split": "test"
+        }
+    ],
+    "modeling_constraints": [
+        "Preserve chronological partitions",
+        "Prevent windows from crossing temporal gaps",
+        "Prevent windows from crossing dataset splits",
+        "Fit preprocessing using training data only",
+        "Do not assume unreported periods are healthy",
+        "Compare global and operating-state-aware models",
+        "Evaluate documented failure events individually"
+    ],
+    "data_dictionary_created": true
+}
