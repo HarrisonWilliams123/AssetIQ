@@ -30,6 +30,30 @@ License: CC BY 4.0
 - Docker
 - Microsoft Azure
 
+## Current Results
+
+AssetIQ has completed initial data exploration and
+validation of the MetroPT-3 industrial sensor dataset.
+
+- 1,516,948 validated observations
+- 15 industrial sensor features
+- Zero missing or duplicate records
+- 364 continuous temporal segments
+- Four documented failure events
+- Chronological training, validation, and test partitions
+- Reproducible data quality and exploration reports
+
 ## Development Status
 
-Phase 1: Data exploration and validation.
+- [x] Data exploration and validation
+- [] Databricks and Unity Catalog
+- [] PySpark data pipelines
+- [] Bronze, Silver, and Gold Delta Tables
+- [] Time-series feature engineering
+- [] Statistical and machine learning baselines
+- [] PyTorch deep learning
+- [] MLflow experiment tracking
+- [] FastAPI inference service
+- [] Docker containerization
+- [] Monitoring dashboard
+- [] Azure deployment

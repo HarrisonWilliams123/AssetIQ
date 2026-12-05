@@ -9,5 +9,5 @@
     "prevent_cross_segment_windows": true,
     "prevent_cross_split_windows": true,
     "use_elapsed_time_windows": true,
-    "status": "provisional_pending_validation"
+    "status": "validated_for_initial_pipeline"
 }
