@@ -2,7 +2,7 @@
 
 ## Current Phase
 
-Phase 3.2 - Silver Delta Lake Transformation 
+Phase 4 - Gold Feature Engineering 
 
 Phase 1 - Data Exploration and Validation
 
@@ -88,4 +88,18 @@ Phase 3.1 - Bronze Delta Lake Ingestion
 - Implemented Spark SQL aggregation queries
 - Generated Bronze ingestion validation report
 
-## Next Phase 3.2 - Silver Delta Lake Transformation
+Phase 3.2 - Silver Delta Lake Transformation
+
+- Versioned Bronze Delta Lake ingestion
+- Explicit sensor data type enforcement
+- Null and non-finite value validation
+- Binary sensor validation
+- Chronological dataset parititioning
+- PySpark window functions
+- Temporal discontinuity detection
+- Continuous segment generation
+- Persistent Silver Delta Lake table
+- Source-to-destination integrity validation
+- Advanced Spark SQL validation queries
+
+## Next Phase 4 - Gold Feature Engineering
