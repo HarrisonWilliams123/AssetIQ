@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+Phase 3.2 - Silver Delta Lake Transformation 
+
 Phase 1 - Data Exploration and Validation
 
 ## Completed Deliverables
@@ -63,7 +65,6 @@ Phase 1 - Data Exploration and Validation
 - Early warning capability has not yet been demonstrated.
 - Full-dataset descriptive exploration was performed.
 
-## Next Phase
 
 Phase 2 - Databricks and Unity Catalog Setup
 
@@ -72,3 +73,19 @@ Phase 2 - Databricks and Unity Catalog Setup
 - Upload MetroPT-3 into a managed volume.
 - Validate PySpark connectivity.
 - Prepare Bronze Delta Lake ingestion.
+
+Phase 3.1 - Bronze Delta Lake Ingestion
+
+- Validated source CSV schema
+- Standardized all source column names
+- Preserved all original sensor observations
+- Implemented source-file lineage metadata
+- Implemented ingestion timestamp tracking
+- Created managed Delta Lake table
+- Implemented non-destructive, repeatable CTAS ingestion
+- Validated source and destrination record equality
+- Inspected Delta Lake transaction history
+- Implemented Spark SQL aggregation queries
+- Generated Bronze ingestion validation report
+
+## Next Phase 3.2 - Silver Delta Lake Transformation
