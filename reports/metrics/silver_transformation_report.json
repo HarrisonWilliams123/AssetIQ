@@ -1,0 +1,50 @@
+{
+    "project": "AssetIQ",
+    "phase": "silver_transformation",
+    "dataset": "MetroPT-3",
+    "spark_version": "4.2.0",
+    "source_table": "assetiq.bronze.sensor_raw",
+    "source_bronze_version": 0,
+    "destination_table": "assetiq.silver.sensor_clean",
+    "delta_table_version": 0,
+    "storage_format": "delta",
+    "bronze_rows": 1516948,
+    "silver_rows": 1516948,
+    "silver_columns": 26,
+    "analog_sensors": 7,
+    "digital_sensors": 8,
+    "null_values_before_segmentation": 0,
+    "non_finite_sensor_values": 0,
+    "invalid_binary_values": 0,
+    "unique_source_records": 1516948,
+    "unique_timestamps": 1516948,
+    "earliest_timestamp": "2020-02-01 00:00:00",
+    "latest_timestamp": "2020-09-01 03:59:50",
+    "expected_interval_seconds": 10,
+    "minimum_interval_seconds": 8,
+    "maximum_interval_seconds": 15,
+    "continuous_segments": 364,
+    "dataset_split_counts": {
+        "validation": 429182,
+        "train": 214850,
+        "test": 872916
+    },
+    "segment_counts": {
+        "validation": 109,
+        "train": 36,
+        "test": 219
+    },
+    "largest_segment_rows": {
+        "validation": 36599,
+        "train": 24690,
+        "test": 25980
+    },
+    "null_interval_count": 3,
+    "invalid_internal_intervals": 0,
+    "cross_split_segments": 0,
+    "missing_or_changed_records": 0,
+    "delta_files": 1,
+    "storage_size_bytes": 10138399,
+    "storage_size_mib": 9.67,
+    "validation_passed": true
+}
