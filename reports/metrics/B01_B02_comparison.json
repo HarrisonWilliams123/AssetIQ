@@ -1,0 +1,21 @@
+{
+    "B01": {
+        "model": "B01",
+        "failure_detected": true,
+        "warning_lead_time_minutes": 940.7666666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 24.573764664608728,
+        "unreported_alert_occupancy_pct": 8.687089771356124
+    },
+    "B02": {
+        "model": "B02",
+        "failure_detected": true,
+        "warning_lead_time_minutes": 1422.75,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 44.54411821105093,
+        "unreported_alert_occupancy_pct": 20.9282
+    },
+    "alert_burden_reduction_pct": -81.267,
+    "alert_occupancy_reduction_pct": -140.9115,
+    "failure_detection_maintained": true
+}

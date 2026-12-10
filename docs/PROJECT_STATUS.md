@@ -131,4 +131,16 @@ Phase 5.1 - Global Statistical Anomaly Detection
 - MLflow experiment tracking
 - Model parameter and evaluation report generation
 
-## Next Milestone - Phase 5.2 Operating State Aware Statistical Baseline
+Phase 5.2 - Operating State Aware Statistical Baseline
+
+- Operating-state-specific statistical parameter estimation
+- State-conditioned anomaly scoring
+- Empirical training threshold calculation
+- Persistent anoamly alert generation
+- Failure detection and candidate warning evaluation
+- Detection availabiltiy metrics
+- Alert occupancy measurement
+- B01 versus B02 performance comparison
+
+
+## Next Milestone - Phase 5.3 Raw Sensor Isolation Forest
