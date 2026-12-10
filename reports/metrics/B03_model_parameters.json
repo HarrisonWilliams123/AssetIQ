@@ -1,0 +1,38 @@
+{
+    "model_name": "B03_raw_isolation_forest",
+    "model_type": "isolation_forest_raw",
+    "sklearn_version": "1.7.2",
+    "hyperparameters": {
+        "bootstrap": false,
+        "contamination": "auto",
+        "max_features": 1.0,
+        "max_samples": 2048,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "model_features": [
+        "tp2",
+        "tp3",
+        "h1",
+        "dv_pressure",
+        "reservoirs",
+        "oil_temperature",
+        "motor_current",
+        "comp",
+        "dv_eletric",
+        "towers",
+        "mpg",
+        "lps",
+        "pressure_switch",
+        "oil_level",
+        "caudal_impulses"
+    ],
+    "fitted_estimators": 200,
+    "fitted_features": 15,
+    "effective_max_samples": 2048,
+    "training_observations": 209640,
+    "training_time_seconds": 1.4955250990000195
+}

@@ -143,4 +143,16 @@ Phase 5.2 - Operating State Aware Statistical Baseline
 - B01 versus B02 performance comparison
 
 
-## Next Milestone - Phase 5.3 Raw Sensor Isolation Forest
+Phase 5.3 - Raw Sensor Isolation Forest
+
+- Unsupervised Isolation Forest model training
+- Multivariate anomaly scoring using 15 sensors
+- Batched model inference
+- Source record score alignment validation
+- Empirical training threshold calibration
+- Failure-event detection and warning evaluation
+- Alert burden and occupancy analysis
+- Computational performance benchmarking
+- B01, B02, amd B03 comparison
+
+## Next Milestone - Phase 5.4 Engineered Feature Isolation Forest

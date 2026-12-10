@@ -1,0 +1,37 @@
+{
+    "B01": {
+        "model": "B01",
+        "model_name": "Global Z-score",
+        "feature_count": 7,
+        "failure_detected": true,
+        "warning_lead_time_minutes": 940.7666666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 24.573764664608728,
+        "unreported_alert_occupancy_pct": 8.687089771356124
+    },
+    "B02": {
+        "model": "B02",
+        "model_name": "State-aware Z-score",
+        "feature_count": 7,
+        "failure_detected": true,
+        "warning_lead_time_minutes": 1422.75,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 44.54411821105093,
+        "unreported_alert_occupancy_pct": 20.928197710755164
+    },
+    "B03": {
+        "model": "B03",
+        "model_name": "Raw Isolation Forest",
+        "feature_count": 15,
+        "failure_detected": true,
+        "warning_lead_time_minutes": 1420.6,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 29.955530319663307,
+        "unreported_alert_occupancy_pct": 5.180009540645958,
+        "training_time_seconds": 1.4955250990000195,
+        "validation_scoring_seconds": 2.3634993240000313,
+        "validation_scores_per_second": 170149.4034360023
+    },
+    "B03_alert_burden_reduction_vs_B01_pct": -21.900452488687773,
+    "B03_alert_occupancy_reduction_vs_B01_pct": 40.37117519234157
+}
