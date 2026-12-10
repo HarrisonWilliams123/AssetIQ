@@ -102,4 +102,20 @@ Phase 3.2 - Silver Delta Lake Transformation
 - Source-to-destination integrity validation
 - Advanced Spark SQL validation queries
 
-## Next Phase 4 - Gold Feature Engineering
+Phase 4 - Gold Feature Engineering
+
+- Versioned Silver Delta Lake ingestion
+- Elapsed-time rolling window calculations
+- Rolling means and standard deviations
+- Compressor operating-state duration
+- Compressor state transition frequency
+- Compressor duty-cycle approximation
+- Low-pressure activation rules
+- Pressure different features
+- Oil temperature change features
+- Model-readiness validation
+- Independent rolling calculation verification
+- Machine Learning feature manifest
+- Persistent Gold Delta Lake Table
+
+## Next Milestone - Statistical Anomaly Detection
