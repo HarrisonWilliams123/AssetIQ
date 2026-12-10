@@ -118,4 +118,17 @@ Phase 4 - Gold Feature Engineering
 - Machine Learning feature manifest
 - Persistent Gold Delta Lake Table
 
-## Next Milestone - Statistical Anomaly Detection
+Phase 5.1 - Global Statistical Anomaly Detection
+
+- Versioned Gold Delta Lake Ingestion
+- Training only statistical parameter estimation
+- Maximum absolute Z-scoer anomaly scoring
+- Empirical anomaly threshold calculation
+- Consecutive-reading alert confirmation
+- Documented failure-event evaluation
+- Candidate early-warning lead-time calculation
+- Unreported alert bruden measurement
+- MLflow experiment tracking
+- Model parameter and evaluation report generation
+
+## Next Milestone - Phase 5.2 Operating State Aware Statistical Baseline

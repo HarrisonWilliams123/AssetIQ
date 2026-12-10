@@ -1,0 +1,110 @@
+{
+    "project": "AssetIQ",
+    "model_name": "B01_global_statistical_baseline",
+    "source_table": "assetiq.gold.sensor_features",
+    "source_gold_version": 0,
+    "model_features": [
+        "tp2",
+        "tp3",
+        "h1",
+        "dv_pressure",
+        "reservoirs",
+        "oil_temperature",
+        "motor_current"
+    ],
+    "training_observations": 209640,
+    "validation_observations": 402148,
+    "threshold_percentile": 0.995,
+    "anomaly_threshold": 4.430805956469527,
+    "confirmation_readings": 3,
+    "warning_horizon_hours": 24,
+    "score_summary": [
+        {
+            "dataset_split": "train",
+            "total_observations": 214850,
+            "scored_observations": 209640,
+            "mean_anomaly_score": 1.3710255108472114,
+            "maximum_anomaly_score": 61.85039455253782,
+            "threshold_exceedances": 1039,
+            "exceedance_percentage": 0.4956
+        },
+        {
+            "dataset_split": "validation",
+            "total_observations": 429182,
+            "scored_observations": 402148,
+            "mean_anomaly_score": 2.8060580959982766,
+            "maximum_anomaly_score": 75.55180673304895,
+            "threshold_exceedances": 48027,
+            "exceedance_percentage": 11.9426
+        }
+    ],
+    "evaluation_summary": [
+        {
+            "dataset_split": "train",
+            "evaluation_region": "unreported",
+            "observations": 214850,
+            "scored_observations": 209640,
+            "threshold_exceedances": 1039,
+            "alert_observations": 27,
+            "alert_episodes_started": 4,
+            "maximum_anomaly_score": 61.85039455253782
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "unreported",
+            "observations": 414224,
+            "scored_observations": 392007,
+            "threshold_exceedances": 39626,
+            "alert_observations": 34054,
+            "alert_episodes_started": 1105,
+            "maximum_anomaly_score": 75.55180673304895
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "failure",
+            "observations": 8657,
+            "scored_observations": 8384,
+            "threshold_exceedances": 8384,
+            "alert_observations": 8382,
+            "alert_episodes_started": 1,
+            "maximum_anomaly_score": 19.555552538766978
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "warning_window",
+            "observations": 6301,
+            "scored_observations": 1757,
+            "threshold_exceedances": 17,
+            "alert_observations": 2,
+            "alert_episodes_started": 1,
+            "maximum_anomaly_score": 57.90060814463877
+        }
+    ],
+    "failure_event_metrics": {
+        "failure_scored_observations": 8384,
+        "warning_scored_observations": 1757,
+        "first_active_failure_alert": "2020-04-18 00:54:23",
+        "first_warning_alert": "2020-04-17 08:19:14",
+        "failure_evaluable": true,
+        "failure_detected": true,
+        "early_warning_generated": true,
+        "warning_lead_time_minutes": 940.7666666666667
+    },
+    "alert_burden": [
+        {
+            "dataset_split": "train",
+            "unreported_alert_episodes": 4,
+            "unreported_monitored_seconds": 2077823,
+            "unreported_monitored_days": 24.048877314814813,
+            "unreported_alerts_per_monitored_day": 0.16632793072364682
+        },
+        {
+            "dataset_split": "validation",
+            "unreported_alert_episodes": 1105,
+            "unreported_monitored_seconds": 3885119,
+            "unreported_monitored_days": 44.966655092592596,
+            "unreported_alerts_per_monitored_day": 24.573764664608728
+        }
+    ],
+    "test_partition_evaluated": false
+}
