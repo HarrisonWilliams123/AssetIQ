@@ -189,3 +189,21 @@ Phase 6.1 - PyTorch Dense Autoencoder
 - Model serialization validation
 - MLflow neural network artifact tracking
 - Five-model performance comparison
+
+Phase 6.2 - PyTorch LSTM Autoencoder
+
+- Versioned Databricks Parquet data export
+- Local CUDA-based PyTorch training
+- Causal time-series sequence construction
+- Temporal segment boundary validation
+- Chronological dataset partition preservation
+- Lazy sequence generation
+- LSTM encoder-decoder implementation
+- Training-only feature standardization
+- Temporal reconstruction anomaly scoring
+- Empirical anomaly threshold calibration
+- Failure-event evaluation
+- Alert burden and occupancy analysis
+- Six-model performance comparison
+
+## Next Milestone - Phase 6.3 GRU Autoencoder
