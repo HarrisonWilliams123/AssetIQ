@@ -176,4 +176,16 @@ Phase 5.4 - Engineered Feature Isolation Forest
 - MLflow model artifact tracking
 - Four-model baseline performance comparison
 
-## Next Milestone - Phase 6.1 PyTorch Dense Autoencoder
+Phase 6.1 - PyTorch Dense Autoencoder
+
+- PyTorch dense autoencoder implementation
+- Training only feature standardization
+- Four-dimensional latent representation
+- Unsupervised Reconstruction Learning
+- Reconstruction error anomaly scoring
+- Empirical training threshold calibration
+- Event-level failure detection
+- Alert burden and occupancy analysis
+- Model serialization validation
+- MLflow neural network artifact tracking
+- Five-model performance comparison
