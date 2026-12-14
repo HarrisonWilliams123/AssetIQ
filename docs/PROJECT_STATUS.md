@@ -1,10 +1,18 @@
 # AssetIQ Project Status
 
-## Current Phase
+## Current Status
 
-Phase 4 - Gold Feature Engineering 
 
-Phase 1 - Data Exploration and Validation
+- Last updated: December 14, 2026
+- Latest completed milestone: Traditional ML Baselines
+- Current phase: Phase 6 - Deep Learning
+- Development branch: feature/deep-learning
+- Next milestone: DL01 PyTorch Dense Autoencoder
+- Completed baseline models: B01, B02, B03, B04
+- Spark version: 4.2.0
+- Scikit-learn version: 1.7.2
+- MLflow version (latest run): 3.12.0
+- Test partition evaluated: No
 
 ## Completed Deliverables
 
@@ -155,4 +163,17 @@ Phase 5.3 - Raw Sensor Isolation Forest
 - Computational performance benchmarking
 - B01, B02, amd B03 comparison
 
-## Next Milestone - Phase 5.4 Engineered Feature Isolation Forest
+Phase 5.4 - Engineered Feature Isolation Forest
+
+- Isolation Forest training using 69 Gold Features
+- Controlled comparison against raw sensor Isolation Forest
+- Training-only anomaly threshold calibration
+- Batched Anomaly scoring
+- Source record score alignment validation
+- Failure detection and candidate warning evaluation
+- Alert burden and occupancy analysis
+- Model serialization validation
+- MLflow model artifact tracking
+- Four-model baseline performance comparison
+
+## Next Milestone - Phase 6.1 PyTorch Dense Autoencoder

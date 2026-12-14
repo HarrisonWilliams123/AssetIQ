@@ -46,11 +46,11 @@ validation of the MetroPT-3 industrial sensor dataset.
 ## Development Status
 
 - [x] Data exploration and validation
-- [] Databricks and Unity Catalog
-- [] PySpark data pipelines
-- [] Bronze, Silver, and Gold Delta Tables
-- [] Time-series feature engineering
-- [] Statistical and machine learning baselines
+- [x] Databricks and Unity Catalog
+- [x] PySpark data pipelines
+- [x] Bronze, Silver, and Gold Delta Tables
+- [x] Time-series feature engineering
+- [x] Statistical and machine learning baselines
 - [] PyTorch deep learning
 - [] MLflow experiment tracking
 - [] FastAPI inference service
