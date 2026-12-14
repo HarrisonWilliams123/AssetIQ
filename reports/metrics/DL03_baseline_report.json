@@ -1,0 +1,269 @@
+{
+  "project": "AssetIQ",
+  "model_name": "DL03_raw_gru_autoencoder",
+  "source_table": "assetiq.gold.sensor_features",
+  "source_gold_version": 0,
+  "model_parameters": {
+    "model_name": "DL03_raw_gru_autoencoder",
+    "architecture": "GRU_autoencoder",
+    "feature_names": [
+      "tp2",
+      "tp3",
+      "h1",
+      "dv_pressure",
+      "reservoirs",
+      "oil_temperature",
+      "motor_current",
+      "comp",
+      "dv_eletric",
+      "towers",
+      "mpg",
+      "lps",
+      "pressure_switch",
+      "oil_level",
+      "caudal_impulses"
+    ],
+    "input_dim": 15,
+    "hidden_dim": 32,
+    "latent_dim": 8,
+    "sequence_length": 60,
+    "training_stride": 5,
+    "training_windows": 41938,
+    "trainable_parameters": 9495,
+    "epochs": 10,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "seed": 42,
+    "device": "cuda",
+    "torch_version": "2.11.0+cu128",
+    "sklearn_version": "1.7.2",
+    "mlflow_version": "3.12.0",
+    "gpu_name": "NVIDIA GeForce RTX 4070",
+    "threshold_percentile": 0.995,
+    "threshold": 7.054512023925781,
+    "threshold_method": "numpy_inverted_cdf",
+    "confirmation_readings": 3,
+    "score_definition": "last_timestep_mean_squared_reconstruction_error",
+    "training_loss_definition": "full_window_mean_squared_reconstruction_error",
+    "preprocessing": {
+      "feature_names": [
+        "tp2",
+        "tp3",
+        "h1",
+        "dv_pressure",
+        "reservoirs",
+        "oil_temperature",
+        "motor_current",
+        "comp",
+        "dv_eletric",
+        "towers",
+        "mpg",
+        "lps",
+        "pressure_switch",
+        "oil_level",
+        "caudal_impulses"
+      ],
+      "mean": [
+        0.5433245277175771,
+        8.959444362174189,
+        8.389796889433125,
+        -0.015534935970877756,
+        8.96153050963375,
+        56.42564717938576,
+        1.2459365344739615,
+        0.9387330662087388,
+        0.06127647395535203,
+        0.9694762449914138,
+        0.9387330662087388,
+        0.0,
+        0.9992272467086434,
+        1.0,
+        1.0
+      ],
+      "scale": [
+        2.2078772055256946,
+        0.5526940836179546,
+        2.2085706334140167,
+        0.10582850699157097,
+        0.5521291527342364,
+        3.2518324021104226,
+        1.9639255350633351,
+        0.23981929992200052,
+        0.23983675217729056,
+        0.17202341523397902,
+        0.23981929992200052,
+        1.0,
+        0.027787697704331482,
+        1.0,
+        1.0
+      ],
+      "variance": [
+        4.87472175467995,
+        0.30547075006629054,
+        4.877784242778791,
+        0.011199672892064985,
+        0.30484660129902574,
+        10.574413971415241,
+        3.8570035072738067,
+        0.05751329661507843,
+        0.05752166769495109,
+        0.029592055388761963,
+        0.05751329661507843,
+        0.0,
+        0.000772156143707309,
+        0.0,
+        0.0
+      ],
+      "fitted_observations": 209640
+    }
+  },
+  "training_observations": 209640,
+  "validation_observations": 402148,
+  "training_history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.7161163587876954
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.5225501696327463
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.32727967457139356
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.286071097774336
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.27485488752400883
+    },
+    {
+      "epoch": 6,
+      "training_loss": 0.26011028063644626
+    },
+    {
+      "epoch": 7,
+      "training_loss": 0.25251033090844144
+    },
+    {
+      "epoch": 8,
+      "training_loss": 0.24616315933595975
+    },
+    {
+      "epoch": 9,
+      "training_loss": 0.24130063964290005
+    },
+    {
+      "epoch": 10,
+      "training_loss": 0.24198404392679224
+    }
+  ],
+  "training_time_seconds": 4.20691429999988,
+  "training_scoring_seconds": 0.8348885000004884,
+  "validation_scoring_seconds": 1.6783135999994556,
+  "validation_scores_per_second": 239614.33667708494,
+  "anomaly_threshold": 7.054512023925781,
+  "score_summary": [
+    {
+      "dataset_split": "train",
+      "total_observations": 214850,
+      "scored_observations": 209640,
+      "mean_anomaly_score": 0.5137529621856348,
+      "maximum_anomaly_score": 343.12310791015625,
+      "threshold_exceedances": 1048,
+      "exceedance_percentage": 0.49990459835909173
+    },
+    {
+      "dataset_split": "validation",
+      "total_observations": 429182,
+      "scored_observations": 402148,
+      "mean_anomaly_score": 2.0253917855633787,
+      "maximum_anomaly_score": 377.1453857421875,
+      "threshold_exceedances": 27883,
+      "exceedance_percentage": 6.933517013636771
+    }
+  ],
+  "evaluation_summary": [
+    {
+      "dataset_split": "train",
+      "evaluation_region": "unreported",
+      "observations": 214850,
+      "scored_observations": 209640,
+      "threshold_exceedances": 1048,
+      "alert_observations": 57,
+      "alert_episodes_started": 49,
+      "maximum_anomaly_score": 343.12310791015625,
+      "alert_occupancy_percentage": 0.02718946765884373
+    },
+    {
+      "dataset_split": "validation",
+      "evaluation_region": "failure",
+      "observations": 8657,
+      "scored_observations": 8384,
+      "threshold_exceedances": 8384,
+      "alert_observations": 8382,
+      "alert_episodes_started": 1,
+      "maximum_anomaly_score": 121.94556427001953,
+      "alert_occupancy_percentage": 99.97614503816794
+    },
+    {
+      "dataset_split": "validation",
+      "evaluation_region": "unreported",
+      "observations": 414224,
+      "scored_observations": 392007,
+      "threshold_exceedances": 19486,
+      "alert_observations": 14405,
+      "alert_episodes_started": 1034,
+      "maximum_anomaly_score": 377.1453857421875,
+      "alert_occupancy_percentage": 3.67467927868635
+    },
+    {
+      "dataset_split": "validation",
+      "evaluation_region": "warning_window",
+      "observations": 6301,
+      "scored_observations": 1757,
+      "threshold_exceedances": 13,
+      "alert_observations": 1,
+      "alert_episodes_started": 1,
+      "maximum_anomaly_score": 298.96246337890625,
+      "alert_occupancy_percentage": 0.056915196357427436
+    }
+  ],
+  "failure_event_metrics": {
+    "failure_scored_observations": 8384,
+    "warning_scored_observations": 1757,
+    "first_observed_timestamp": "2020-04-18 00:00:01",
+    "first_model_ready_timestamp": "2020-04-18 00:54:03",
+    "first_active_failure_alert": "2020-04-18 00:54:23",
+    "first_warning_alert": "2020-04-17 09:27:26",
+    "failure_evaluable": true,
+    "failure_detected": true,
+    "early_warning_generated": true,
+    "warning_lead_time_minutes": 872.5666666666667,
+    "readiness_delay_minutes": 54.05,
+    "detection_delay_minutes": 54.38333333333333,
+    "delay_after_first_ready_minutes": 0.3333333333333333
+  },
+  "alert_burden": [
+    {
+      "dataset_split": "train",
+      "unreported_alert_episodes": 49,
+      "unreported_monitored_seconds": 2077823.0,
+      "unreported_monitored_days": 24.048877314814813,
+      "unreported_alerts_per_monitored_day": 2.0375171513646735
+    },
+    {
+      "dataset_split": "validation",
+      "unreported_alert_episodes": 1034,
+      "unreported_monitored_seconds": 3885119.0,
+      "unreported_monitored_days": 44.966655092592596,
+      "unreported_alerts_per_monitored_day": 22.994816889778665
+    }
+  ],
+  "score_alignment_errors": 0,
+  "test_partition_evaluated": false
+}

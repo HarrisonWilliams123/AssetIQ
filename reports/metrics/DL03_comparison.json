@@ -1,0 +1,66 @@
+{
+  "models": [
+    {
+      "model": "B01",
+      "failure_detected": true,
+      "warning_lead_time_minutes": 940.7666666666667,
+      "detection_delay_minutes": 54.38333333333333,
+      "unreported_alerts_per_day": 24.573764664608728,
+      "unreported_alert_occupancy_pct": 8.687089771356124
+    },
+    {
+      "model": "B02",
+      "failure_detected": true,
+      "warning_lead_time_minutes": 1422.75,
+      "detection_delay_minutes": 54.38333333333333,
+      "unreported_alerts_per_day": 44.54411821105093,
+      "unreported_alert_occupancy_pct": 20.928197710755164
+    },
+    {
+      "model": "B03",
+      "failure_detected": true,
+      "warning_lead_time_minutes": 1420.6,
+      "detection_delay_minutes": 54.38333333333333,
+      "unreported_alerts_per_day": 29.955530319663307,
+      "unreported_alert_occupancy_pct": 5.180009540645958
+    },
+    {
+      "model": "B04",
+      "failure_detected": true,
+      "warning_lead_time_minutes": 1421.9166666666667,
+      "detection_delay_minutes": 54.38333333333333,
+      "unreported_alerts_per_day": 39.31802346337396,
+      "unreported_alert_occupancy_pct": 16.800975492784566
+    },
+    {
+      "model": "DL01",
+      "failure_detected": true,
+      "warning_lead_time_minutes": 1422.75,
+      "detection_delay_minutes": 54.38333333333333,
+      "unreported_alerts_per_day": 12.765014404964171,
+      "unreported_alert_occupancy_pct": 25.425566380192187
+    },
+    {
+      "model": "DL02",
+      "failure_detected": true,
+      "warning_lead_time_minutes": 1127.7833333333333,
+      "detection_delay_minutes": 54.38333333333333,
+      "unreported_alerts_per_day": 46.923659223823,
+      "unreported_alert_occupancy_pct": 3.9463581007482014
+    },
+    {
+      "model": "DL03",
+      "failure_detected": true,
+      "warning_lead_time_minutes": 872.5666666666667,
+      "detection_delay_minutes": 54.38333333333333,
+      "unreported_alerts_per_day": 22.994816889778665,
+      "unreported_alert_occupancy_pct": 3.67467927868635
+    }
+  ],
+  "DL03_vs_DL02": {
+    "alert_burden_reduction_pct": 50.9952606635071,
+    "alert_occupancy_reduction_pct": 6.884292178409845,
+    "failure_detection_maintained": true
+  },
+  "test_partition_evaluated": false
+}

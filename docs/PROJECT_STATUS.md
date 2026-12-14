@@ -206,4 +206,17 @@ Phase 6.2 - PyTorch LSTM Autoencoder
 - Alert burden and occupancy analysis
 - Six-model performance comparison
 
-## Next Milestone - Phase 6.3 GRU Autoencoder
+Phase 6.3 GRU Autoencoder
+
+- Reuse of versioned Databricks Parquet data export
+- Local CUDA-based PyTorch training
+- Causal time-series sequence construction
+- Temporal segment boundary validation
+- Chronological dataset partition preservation
+- Lazy sequence generation
+- GRU encoder-decoder implementation
+- GRU and LSTM comparison
+- Seven-model performance comparison
+- Held-out test partition preservation
+
+## Next Milestone - Model Diagnostics and Optimization
