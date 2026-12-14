@@ -1,10 +1,18 @@
 # AssetIQ Project Status
 
-## Current Phase
+## Current Status
 
-Phase 4 - Gold Feature Engineering 
 
-Phase 1 - Data Exploration and Validation
+- Last updated: December 14, 2026
+- Latest completed milestone: Traditional ML Baselines
+- Current phase: Phase 6 - Deep Learning
+- Development branch: feature/deep-learning
+- Next milestone: DL01 PyTorch Dense Autoencoder
+- Completed baseline models: B01, B02, B03, B04
+- Spark version: 4.2.0
+- Scikit-learn version: 1.7.2
+- MLflow version (latest run): 3.12.0
+- Test partition evaluated: No
 
 ## Completed Deliverables
 
@@ -131,4 +139,41 @@ Phase 5.1 - Global Statistical Anomaly Detection
 - MLflow experiment tracking
 - Model parameter and evaluation report generation
 
-## Next Milestone - Phase 5.2 Operating State Aware Statistical Baseline
+Phase 5.2 - Operating State Aware Statistical Baseline
+
+- Operating-state-specific statistical parameter estimation
+- State-conditioned anomaly scoring
+- Empirical training threshold calculation
+- Persistent anoamly alert generation
+- Failure detection and candidate warning evaluation
+- Detection availabiltiy metrics
+- Alert occupancy measurement
+- B01 versus B02 performance comparison
+
+
+Phase 5.3 - Raw Sensor Isolation Forest
+
+- Unsupervised Isolation Forest model training
+- Multivariate anomaly scoring using 15 sensors
+- Batched model inference
+- Source record score alignment validation
+- Empirical training threshold calibration
+- Failure-event detection and warning evaluation
+- Alert burden and occupancy analysis
+- Computational performance benchmarking
+- B01, B02, amd B03 comparison
+
+Phase 5.4 - Engineered Feature Isolation Forest
+
+- Isolation Forest training using 69 Gold Features
+- Controlled comparison against raw sensor Isolation Forest
+- Training-only anomaly threshold calibration
+- Batched Anomaly scoring
+- Source record score alignment validation
+- Failure detection and candidate warning evaluation
+- Alert burden and occupancy analysis
+- Model serialization validation
+- MLflow model artifact tracking
+- Four-model baseline performance comparison
+
+## Next Milestone - Phase 6.1 PyTorch Dense Autoencoder

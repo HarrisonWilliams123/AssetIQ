@@ -1,0 +1,156 @@
+{
+    "project": "AssetIQ",
+    "model_name": "B02_operating_state_statistical_baseline",
+    "model_type": "state_conditioned_max_absolute_zscore",
+    "source_table": "assetiq.gold.sensor_features",
+    "source_gold_version": 0,
+    "model_features": [
+        "tp2",
+        "tp3",
+        "h1",
+        "dv_pressure",
+        "reservoirs",
+        "oil_temperature",
+        "motor_current"
+    ],
+    "conditioning_feature": "comp",
+    "operating_states": [
+        0,
+        1
+    ],
+    "training_state_counts": {
+        "0": 12844,
+        "1": 196796
+    },
+    "training_observations": 209640,
+    "validation_observations": 402148,
+    "threshold_percentile": 0.995,
+    "anomaly_threshold": 3.123893651128648,
+    "confirmation_readings": 3,
+    "warning_horizon_hours": 24,
+    "score_summary": [
+        {
+            "dataset_split": "train",
+            "total_observations": 214850,
+            "scored_observations": 209640,
+            "mean_anomaly_score": 1.2723200368376841,
+            "maximum_anomaly_score": 65.96323394093392,
+            "threshold_exceedances": 1042,
+            "exceedance_percentage": 0.497
+        },
+        {
+            "dataset_split": "validation",
+            "total_observations": 429182,
+            "scored_observations": 402148,
+            "mean_anomaly_score": 2.796556878750781,
+            "maximum_anomaly_score": 85.70598292226775,
+            "threshold_exceedances": 96798,
+            "exceedance_percentage": 24.0702
+        }
+    ],
+    "evaluation_summary": [
+        {
+            "dataset_split": "train",
+            "evaluation_region": "unreported",
+            "observations": 214850,
+            "scored_observations": 209640,
+            "threshold_exceedances": 1042,
+            "alert_observations": 297,
+            "alert_episodes_started": 36,
+            "maximum_anomaly_score": 65.96323394093392
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "unreported",
+            "observations": 414224,
+            "scored_observations": 392007,
+            "threshold_exceedances": 88326,
+            "alert_observations": 82040,
+            "alert_episodes_started": 2003,
+            "maximum_anomaly_score": 85.70598292226775
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "failure",
+            "observations": 8657,
+            "scored_observations": 8384,
+            "threshold_exceedances": 8384,
+            "alert_observations": 8382,
+            "alert_episodes_started": 1,
+            "maximum_anomaly_score": 22.190494071353395
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "warning_window",
+            "observations": 6301,
+            "scored_observations": 1757,
+            "threshold_exceedances": 88,
+            "alert_observations": 61,
+            "alert_episodes_started": 8,
+            "maximum_anomaly_score": 57.48386853451786
+        }
+    ],
+    "failure_event_metrics": {
+        "failure_scored_observations": 8384,
+        "warning_scored_observations": 1757,
+        "first_active_failure_alert": "2020-04-18 00:54:23",
+        "first_warning_alert": "2020-04-17 00:17:15",
+        "failure_evaluable": true,
+        "failure_detected": true,
+        "early_warning_generated": true,
+        "warning_lead_time_minutes": 1422.75,
+        "first_observed_timestamp": "2020-04-18 00:00:01",
+        "first_model_ready_timestamp": "2020-04-18 00:54:03",
+        "first_active_alert": "2020-04-18 00:54:23",
+        "readiness_delay_minutes": 54.05,
+        "detection_delay_minutes": 54.38333333333333,
+        "delay_after_first_ready_minutes": 0.3333333333333333
+    },
+    "alert_burden": [
+        {
+            "dataset_split": "train",
+            "unreported_alert_episodes": 36,
+            "unreported_monitored_seconds": 2077823,
+            "unreported_monitored_days": 24.048877314814813,
+            "unreported_alerts_per_monitored_day": 1.4969513765128215
+        },
+        {
+            "dataset_split": "validation",
+            "unreported_alert_episodes": 2003,
+            "unreported_monitored_seconds": 3885119,
+            "unreported_monitored_days": 44.966655092592596,
+            "unreported_alerts_per_monitored_day": 44.54411821105093
+        }
+    ],
+    "alert_occupancy": [
+        {
+            "dataset_split": "train",
+            "evaluation_region": "unreported",
+            "scored_observations": 209640,
+            "active_alert_observations": 297,
+            "alert_occupancy_percentage": 0.1417
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "unreported",
+            "scored_observations": 392007,
+            "active_alert_observations": 82040,
+            "alert_occupancy_percentage": 20.9282
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "failure",
+            "scored_observations": 8384,
+            "active_alert_observations": 8382,
+            "alert_occupancy_percentage": 99.9761
+        },
+        {
+            "dataset_split": "validation",
+            "evaluation_region": "warning_window",
+            "scored_observations": 1757,
+            "active_alert_observations": 61,
+            "alert_occupancy_percentage": 3.4718
+        }
+    ],
+    "test_partition_evaluated": false
+}

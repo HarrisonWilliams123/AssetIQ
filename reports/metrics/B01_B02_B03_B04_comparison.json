@@ -1,0 +1,61 @@
+{
+    "B01": {
+        "model": "B01",
+        "model_name": "Global Z-score",
+        "feature_count": 7,
+        "failure_detected": true,
+        "warning_lead_time_minutes": 940.7666666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 24.573764664608728,
+        "unreported_alert_occupancy_pct": 8.687089771356124
+    },
+    "B02": {
+        "model": "B02",
+        "model_name": "State-aware Z-score",
+        "feature_count": 7,
+        "failure_detected": true,
+        "warning_lead_time_minutes": 1422.75,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 44.54411821105093,
+        "unreported_alert_occupancy_pct": 20.928197710755164
+    },
+    "B03": {
+        "model": "B03",
+        "model_name": "Raw Isolation Forest",
+        "feature_count": 15,
+        "failure_detected": true,
+        "warning_lead_time_minutes": 1420.6,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 29.955530319663307,
+        "unreported_alert_occupancy_pct": 5.180009540645958,
+        "training_time_seconds": 1.4955250990000195,
+        "validation_scoring_seconds": 2.3634993240000313,
+        "validation_scores_per_second": 170149.4034360023
+    },
+    "B04": {
+        "model": "B04",
+        "model_name": "Engineered Isolation Forest",
+        "feature_count": 69,
+        "failure_detected": true,
+        "warning_lead_time_minutes": 1421.9166666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "unreported_alerts_per_day": 39.31802346337396,
+        "unreported_alert_occupancy_pct": 16.800975492784566,
+        "training_time_seconds": 1.449750272000074,
+        "validation_scoring_seconds": 2.2444581989999506,
+        "validation_scores_per_second": 179173.75346049332
+    },
+    "feature_engineering_comparison": {
+        "raw_feature_count": 15,
+        "engineered_feature_count": 69,
+        "additional_features": 54,
+        "failure_detection_maintained": true,
+        "alert_burden_reduction_pct": -31.254639940608755,
+        "alert_occupancy_reduction_pct": -224.34255884960103,
+        "training_time_increase_pct": -3.0607862770442917,
+        "scoring_time_increase_pct": -5.036647304752062,
+        "warning_lead_time_change_minutes": 1.3166666666668334,
+        "detection_delay_change_minutes": 0.0
+    },
+    "test_partition_evaluated": false
+}
