@@ -1,0 +1,4180 @@
+{
+  "project": "AssetIQ",
+  "phase": "feature_ablation",
+  "source_table": "assetiq.gold.sensor_features",
+  "source_gold_version": 0,
+  "source_diagnostic_sha256": "4fcf360eb4306475c75889c568ea2c3615c501c87987864770529945056f4b9d",
+  "control_parameters_sha256": "c8dfa31a5921593071f3c04e4fbc7e25b9768fc80ef7f375163389acbee2a0a0",
+  "control_checkpoint_sha256": "e7216b1e1bc083cab76d9739ab4b2d8e39fd0a072057acba2d69d623374a83e9",
+  "development_parquet_files": [
+    {
+      "path": "part-00000-tid-2052981097246256920-827b5981-1cd2-411e-b756-67686c67a2b8-891-1.c000.snappy.parquet",
+      "sha256": "cdd50e0eecff00a931c4cf6e077fb54c8bf86f5acd46a50a6e5bf347a74285dd"
+    },
+    {
+      "path": "part-00001-tid-2052981097246256920-827b5981-1cd2-411e-b756-67686c67a2b8-892-1.c000.snappy.parquet",
+      "sha256": "0f2ea28748be82463c3b42ebc8863741c2499cdd1117d2bb751b9cf1673fe465"
+    },
+    {
+      "path": "part-00002-tid-2052981097246256920-827b5981-1cd2-411e-b756-67686c67a2b8-893-1.c000.snappy.parquet",
+      "sha256": "fa357d6ed6f0b2cc5c497cf6cff4846d94153f073da883eb5683973f235df1aa"
+    }
+  ],
+  "device": "cuda",
+  "torch_version": "2.11.0+cu128",
+  "sklearn_version": "1.7.2",
+  "experiment_design": [
+    {
+      "experiment": "A01",
+      "description": "Original GRU control",
+      "feature_count": 15,
+      "excluded_features": [],
+      "preprocessing": "standard",
+      "retrain": false
+    },
+    {
+      "experiment": "A02",
+      "description": "Remove constant sensors",
+      "feature_count": 12,
+      "excluded_features": [
+        "lps",
+        "oil_level",
+        "caudal_impulses"
+      ],
+      "preprocessing": "standard",
+      "retrain": true
+    },
+    {
+      "experiment": "A03",
+      "description": "Remove pressure_switch",
+      "feature_count": 14,
+      "excluded_features": [
+        "pressure_switch"
+      ],
+      "preprocessing": "standard",
+      "retrain": true
+    },
+    {
+      "experiment": "A04",
+      "description": "Remove constant and near-constant sensors",
+      "feature_count": 11,
+      "excluded_features": [
+        "lps",
+        "pressure_switch",
+        "oil_level",
+        "caudal_impulses"
+      ],
+      "preprocessing": "standard",
+      "retrain": true
+    },
+    {
+      "experiment": "A05",
+      "description": "Analog sensors only",
+      "feature_count": 7,
+      "excluded_features": [
+        "comp",
+        "dv_eletric",
+        "towers",
+        "mpg",
+        "lps",
+        "pressure_switch",
+        "oil_level",
+        "caudal_impulses"
+      ],
+      "preprocessing": "standard",
+      "retrain": true
+    },
+    {
+      "experiment": "A06",
+      "description": "Bounded digital preprocessing",
+      "feature_count": 15,
+      "excluded_features": [],
+      "preprocessing": "centered_binary",
+      "retrain": true
+    }
+  ],
+  "fixed_settings": {
+    "sequence_length": 60,
+    "training_stride": 5,
+    "hidden_dim": 32,
+    "latent_dim": 8,
+    "epochs": 10,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "threshold_percentile": 0.995,
+    "confirmation_readings": 3
+  },
+  "training_windows": 41938,
+  "scoring_counts": {
+    "train": 209640,
+    "validation": 402148
+  },
+  "development_counts": {
+    "validation": 429182,
+    "train": 214850
+  },
+  "constant_training_features": [
+    "lps",
+    "oil_level",
+    "caudal_impulses"
+  ],
+  "pressure_switch_train_minority_share": 0.0007727532913566113,
+  "control_reproduction_passed": true,
+  "experiments": [
+    {
+      "score_summary": [
+        {
+          "dataset_split": "train",
+          "total_observations": 214850,
+          "scored_observations": 209640,
+          "mean_anomaly_score": 0.5137529621856348,
+          "maximum_anomaly_score": 343.12310791015625,
+          "threshold_exceedances": 1048,
+          "exceedance_percentage": 0.49990459835909173
+        },
+        {
+          "dataset_split": "validation",
+          "total_observations": 429182,
+          "scored_observations": 402148,
+          "mean_anomaly_score": 2.0253917855633787,
+          "maximum_anomaly_score": 377.1453857421875,
+          "threshold_exceedances": 27883,
+          "exceedance_percentage": 6.933517013636771
+        }
+      ],
+      "evaluation_summary": [
+        {
+          "dataset_split": "train",
+          "evaluation_region": "unreported",
+          "observations": 214850,
+          "scored_observations": 209640,
+          "threshold_exceedances": 1048,
+          "alert_observations": 57,
+          "alert_episodes_started": 49,
+          "alert_occupancy_pct": 0.02718946765884373,
+          "median_score_to_threshold": 0.003168366144249399,
+          "maximum_anomaly_score": 343.12310791015625
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "unreported",
+          "observations": 414224,
+          "scored_observations": 392007,
+          "threshold_exceedances": 19486,
+          "alert_observations": 14405,
+          "alert_episodes_started": 1034,
+          "alert_occupancy_pct": 3.67467927868635,
+          "median_score_to_threshold": 0.012149670484759623,
+          "maximum_anomaly_score": 377.1453857421875
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "warning_window",
+          "observations": 6301,
+          "scored_observations": 1757,
+          "threshold_exceedances": 13,
+          "alert_observations": 1,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 0.056915196357427436,
+          "median_score_to_threshold": 0.004275433850861922,
+          "maximum_anomaly_score": 298.96246337890625
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "failure",
+          "observations": 8657,
+          "scored_observations": 8384,
+          "threshold_exceedances": 8384,
+          "alert_observations": 8382,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 99.97614503816794,
+          "median_score_to_threshold": 3.862108351385228,
+          "maximum_anomaly_score": 121.94556427001953
+        }
+      ],
+      "failure_event": {
+        "failure_scored_observations": 8384,
+        "warning_scored_observations": 1757,
+        "first_ready_timestamp": "2020-04-18 00:54:03",
+        "first_active_failure_alert": "2020-04-18 00:54:23",
+        "first_warning_alert": "2020-04-17 09:27:26",
+        "failure_detected": true,
+        "failure_evaluable": true,
+        "early_warning_generated": true,
+        "candidate_warning_lead_minutes": 872.5666666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "delay_after_first_ready_minutes": 0.3333333333333333
+      },
+      "alert_burden": [
+        {
+          "dataset_split": "train",
+          "unreported_alert_episodes": 49,
+          "monitored_seconds": 2077823.0,
+          "unreported_alerts_per_monitored_day": 2.0375171513646735
+        },
+        {
+          "dataset_split": "validation",
+          "unreported_alert_episodes": 1034,
+          "monitored_seconds": 3885119.0,
+          "unreported_alerts_per_monitored_day": 22.994816889778665
+        }
+      ],
+      "state_conditioned_alert_metrics": [
+        {
+          "comp": 0,
+          "observations": 58058,
+          "exceedance_pct": 31.292845085948535,
+          "alert_occupancy_pct": 24.78728168383341
+        },
+        {
+          "comp": 1,
+          "observations": 333949,
+          "exceedance_pct": 0.3946710425843467,
+          "alert_occupancy_pct": 0.0041922569015029245
+        }
+      ],
+      "reconstruction_error_contributions": [
+        {
+          "region": "failure",
+          "sensor": "tp2",
+          "observations": 8384,
+          "mean_squared_error": 10.372488580825951,
+          "error_share_pct": 2.4408206182234826
+        },
+        {
+          "region": "failure",
+          "sensor": "tp3",
+          "observations": 8384,
+          "mean_squared_error": 3.259483994318898,
+          "error_share_pct": 0.7670112795120074
+        },
+        {
+          "region": "failure",
+          "sensor": "h1",
+          "observations": 8384,
+          "mean_squared_error": 13.422138470688537,
+          "error_share_pct": 3.1584544118436093
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_pressure",
+          "observations": 8384,
+          "mean_squared_error": 315.32275611571686,
+          "error_share_pct": 74.20073577569659
+        },
+        {
+          "region": "failure",
+          "sensor": "reservoirs",
+          "observations": 8384,
+          "mean_squared_error": 3.3074247108099106,
+          "error_share_pct": 0.7782925345697356
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_temperature",
+          "observations": 8384,
+          "mean_squared_error": 22.766925825303748,
+          "error_share_pct": 5.3574396862378695
+        },
+        {
+          "region": "failure",
+          "sensor": "motor_current",
+          "observations": 8384,
+          "mean_squared_error": 1.0794421234375282,
+          "error_share_pct": 0.2540108451828689
+        },
+        {
+          "region": "failure",
+          "sensor": "comp",
+          "observations": 8384,
+          "mean_squared_error": 12.583640445684836,
+          "error_share_pct": 2.961141756175616
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_eletric",
+          "observations": 8384,
+          "mean_squared_error": 12.070305759312394,
+          "error_share_pct": 2.840345490478752
+        },
+        {
+          "region": "failure",
+          "sensor": "towers",
+          "observations": 8384,
+          "mean_squared_error": 10.587825569179829,
+          "error_share_pct": 2.491493025037397
+        },
+        {
+          "region": "failure",
+          "sensor": "mpg",
+          "observations": 8384,
+          "mean_squared_error": 12.317192122379316,
+          "error_share_pct": 2.8984419945757436
+        },
+        {
+          "region": "failure",
+          "sensor": "lps",
+          "observations": 8384,
+          "mean_squared_error": 0.0006987463456542831,
+          "error_share_pct": 0.00016442674041926763
+        },
+        {
+          "region": "failure",
+          "sensor": "pressure_switch",
+          "observations": 8384,
+          "mean_squared_error": 7.866257497596591,
+          "error_share_pct": 1.8510623886230326
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_level",
+          "observations": 8384,
+          "mean_squared_error": 0.00020876804051393256,
+          "error_share_pct": 4.9126623157192796e-05
+        },
+        {
+          "region": "failure",
+          "sensor": "caudal_impulses",
+          "observations": 8384,
+          "mean_squared_error": 0.0022805023878302933,
+          "error_share_pct": 0.0005366404797411524
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp2",
+          "observations": 1757,
+          "mean_squared_error": 0.8167524216601678,
+          "error_share_pct": 5.623863623559212
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp3",
+          "observations": 1757,
+          "mean_squared_error": 0.35405845539558894,
+          "error_share_pct": 2.4379192704019896
+        },
+        {
+          "region": "warning_window",
+          "sensor": "h1",
+          "observations": 1757,
+          "mean_squared_error": 0.7238756390874532,
+          "error_share_pct": 4.9843474799496175
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_pressure",
+          "observations": 1757,
+          "mean_squared_error": 2.0922397222855698,
+          "error_share_pct": 14.406410748082491
+        },
+        {
+          "region": "warning_window",
+          "sensor": "reservoirs",
+          "observations": 1757,
+          "mean_squared_error": 0.3466737938162524,
+          "error_share_pct": 2.3870711449150646
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_temperature",
+          "observations": 1757,
+          "mean_squared_error": 0.35149113327189685,
+          "error_share_pct": 2.420241612988936
+        },
+        {
+          "region": "warning_window",
+          "sensor": "motor_current",
+          "observations": 1757,
+          "mean_squared_error": 0.5735674081796629,
+          "error_share_pct": 3.949379024752829
+        },
+        {
+          "region": "warning_window",
+          "sensor": "comp",
+          "observations": 1757,
+          "mean_squared_error": 0.8773238429002471,
+          "error_share_pct": 6.040936660021048
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_eletric",
+          "observations": 1757,
+          "mean_squared_error": 0.7992231312679389,
+          "error_share_pct": 5.5031632301850735
+        },
+        {
+          "region": "warning_window",
+          "sensor": "towers",
+          "observations": 1757,
+          "mean_squared_error": 0.8387549223782333,
+          "error_share_pct": 5.775364935504081
+        },
+        {
+          "region": "warning_window",
+          "sensor": "mpg",
+          "observations": 1757,
+          "mean_squared_error": 0.8623016253762489,
+          "error_share_pct": 5.937499069341263
+        },
+        {
+          "region": "warning_window",
+          "sensor": "lps",
+          "observations": 1757,
+          "mean_squared_error": 0.00018219591985355825,
+          "error_share_pct": 0.0012545356204057482
+        },
+        {
+          "region": "warning_window",
+          "sensor": "pressure_switch",
+          "observations": 1757,
+          "mean_squared_error": 5.879699635224316,
+          "error_share_pct": 40.48549844367731
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_level",
+          "observations": 1757,
+          "mean_squared_error": 0.003230916063270358,
+          "error_share_pct": 0.022246926776250835
+        },
+        {
+          "region": "warning_window",
+          "sensor": "caudal_impulses",
+          "observations": 1757,
+          "mean_squared_error": 0.0036021767203055447,
+          "error_share_pct": 0.024803294224436518
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp2",
+          "observations": 14405,
+          "mean_squared_error": 14.830712009560385,
+          "error_share_pct": 5.910676472461532
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp3",
+          "observations": 14405,
+          "mean_squared_error": 2.3028715790036993,
+          "error_share_pct": 0.9177933502007891
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "h1",
+          "observations": 14405,
+          "mean_squared_error": 17.18116680138316,
+          "error_share_pct": 6.847433779100322
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_pressure",
+          "observations": 14405,
+          "mean_squared_error": 124.34597253794972,
+          "error_share_pct": 49.55721706763783
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "reservoirs",
+          "observations": 14405,
+          "mean_squared_error": 2.386224536110059,
+          "error_share_pct": 0.9510130878749521
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_temperature",
+          "observations": 14405,
+          "mean_squared_error": 12.779441613050592,
+          "error_share_pct": 5.093157012607449
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "motor_current",
+          "observations": 14405,
+          "mean_squared_error": 2.173559228954331,
+          "error_share_pct": 0.8662568181352482
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "comp",
+          "observations": 14405,
+          "mean_squared_error": 16.764090199383322,
+          "error_share_pct": 6.681210818458548
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_eletric",
+          "observations": 14405,
+          "mean_squared_error": 16.652570687304504,
+          "error_share_pct": 6.636765497435541
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "towers",
+          "observations": 14405,
+          "mean_squared_error": 14.041819529222249,
+          "error_share_pct": 5.596268895817161
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "mpg",
+          "observations": 14405,
+          "mean_squared_error": 16.61307922961813,
+          "error_share_pct": 6.621026453372143
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "lps",
+          "observations": 14405,
+          "mean_squared_error": 0.0062141217144820095,
+          "error_share_pct": 0.0024765947171736555
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "pressure_switch",
+          "observations": 14405,
+          "mean_squared_error": 10.805632683273211,
+          "error_share_pct": 4.3065092781730545
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_level",
+          "observations": 14405,
+          "mean_squared_error": 0.003225785298711216,
+          "error_share_pct": 0.0012856141537920575
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "caudal_impulses",
+          "observations": 14405,
+          "mean_squared_error": 0.027372855187190372,
+          "error_share_pct": 0.010909259854464575
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp2",
+          "observations": 377602,
+          "mean_squared_error": 0.757693349679575,
+          "error_share_pct": 5.705221355804337
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp3",
+          "observations": 377602,
+          "mean_squared_error": 0.42066017789018206,
+          "error_share_pct": 3.167454790847049
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "h1",
+          "observations": 377602,
+          "mean_squared_error": 0.7843999271991462,
+          "error_share_pct": 5.906314497864428
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_pressure",
+          "observations": 377602,
+          "mean_squared_error": 2.1649261880383097,
+          "error_share_pct": 16.301295407910843
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "reservoirs",
+          "observations": 377602,
+          "mean_squared_error": 0.4266551983384181,
+          "error_share_pct": 3.212595636684252
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_temperature",
+          "observations": 377602,
+          "mean_squared_error": 1.023485012470249,
+          "error_share_pct": 7.706559062396821
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "motor_current",
+          "observations": 377602,
+          "mean_squared_error": 0.5833324102053089,
+          "error_share_pct": 4.392331707337219
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "comp",
+          "observations": 377602,
+          "mean_squared_error": 0.8602729385395133,
+          "error_share_pct": 6.477617287853684
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_eletric",
+          "observations": 377602,
+          "mean_squared_error": 0.815241446443425,
+          "error_share_pct": 6.138542607445068
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "towers",
+          "observations": 377602,
+          "mean_squared_error": 1.3070257486624577,
+          "error_share_pct": 9.841542382559753
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "mpg",
+          "observations": 377602,
+          "mean_squared_error": 0.820170158729889,
+          "error_share_pct": 6.175654447749909
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "lps",
+          "observations": 377602,
+          "mean_squared_error": 0.0005316656741396056,
+          "error_share_pct": 0.004003295475052201
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "pressure_switch",
+          "observations": 377602,
+          "mean_squared_error": 3.1174034830042845,
+          "error_share_pct": 23.4731859972326
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_level",
+          "observations": 377602,
+          "mean_squared_error": 0.0023956773631432387,
+          "error_share_pct": 0.018038787933933834
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "caudal_impulses",
+          "observations": 377602,
+          "mean_squared_error": 0.19650691712402157,
+          "error_share_pct": 1.4796427349050316
+        }
+      ],
+      "control_reproduction_passed": true,
+      "model_parameters": {
+        "experiment": "A01",
+        "description": "Original GRU control",
+        "architecture": "GRU_autoencoder",
+        "feature_names": [
+          "tp2",
+          "tp3",
+          "h1",
+          "dv_pressure",
+          "reservoirs",
+          "oil_temperature",
+          "motor_current",
+          "comp",
+          "dv_eletric",
+          "towers",
+          "mpg",
+          "lps",
+          "pressure_switch",
+          "oil_level",
+          "caudal_impulses"
+        ],
+        "input_dim": 15,
+        "hidden_dim": 32,
+        "latent_dim": 8,
+        "sequence_length": 60,
+        "training_stride": 5,
+        "training_windows": 41938,
+        "trainable_parameters": 9495,
+        "epochs": 10,
+        "batch_size": 512,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "seed": 42,
+        "score_definition": "last_timestep_mean_squared_reconstruction_error",
+        "training_loss_definition": "full_window_mean_squared_reconstruction_error",
+        "threshold_percentile": 0.995,
+        "threshold_method": "numpy_inverted_cdf",
+        "threshold": 7.054512023925781,
+        "recomputed_training_quantile": 7.054512023925781,
+        "confirmation_readings": 3,
+        "preprocessing": {
+          "mode": "standard",
+          "feature_names": [
+            "tp2",
+            "tp3",
+            "h1",
+            "dv_pressure",
+            "reservoirs",
+            "oil_temperature",
+            "motor_current",
+            "comp",
+            "dv_eletric",
+            "towers",
+            "mpg",
+            "lps",
+            "pressure_switch",
+            "oil_level",
+            "caudal_impulses"
+          ],
+          "mean": [
+            0.5433245277175771,
+            8.959444362174189,
+            8.389796889433125,
+            -0.015534935970877756,
+            8.96153050963375,
+            56.42564717938576,
+            1.2459365344739615,
+            0.9387330662087388,
+            0.06127647395535203,
+            0.9694762449914138,
+            0.9387330662087388,
+            0.0,
+            0.9992272467086434,
+            1.0,
+            1.0
+          ],
+          "scale": [
+            2.2078772055256946,
+            0.5526940836179546,
+            2.2085706334140167,
+            0.10582850699157097,
+            0.5521291527342364,
+            3.2518324021104226,
+            1.9639255350633351,
+            0.23981929992200052,
+            0.23983675217729056,
+            0.17202341523397902,
+            0.23981929992200052,
+            1.0,
+            0.027787697704331482,
+            1.0,
+            1.0
+          ],
+          "variance": [
+            4.87472175467995,
+            0.30547075006629054,
+            4.877784242778791,
+            0.011199672892064985,
+            0.30484660129902574,
+            10.574413971415241,
+            3.8570035072738067,
+            0.05751329661507843,
+            0.05752166769495109,
+            0.029592055388761963,
+            0.05751329661507843,
+            0.0,
+            0.000772156143707309,
+            0.0,
+            0.0
+          ],
+          "unmodified_fitted_scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            0.2398192999223487,
+            0.23983675217747102,
+            0.17202341523422968,
+            0.2398192999223487,
+            1.0,
+            0.027787697704300385,
+            1.0,
+            1.0
+          ],
+          "fitted_observations": 209640,
+          "fit_population": "model_ready_train_only"
+        },
+        "restored_control": true,
+        "source_gold_version": 0,
+        "checkpoint_sha256": "5b231af932466cdc56afc8f1b5a163b4d64ea5aa31f5e5c191bee313393bea88"
+      },
+      "experiment": "A01",
+      "description": "Original GRU control",
+      "retrained": false,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_loss": 0.7161163587876954
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.5225501696327463
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.32727967457139356
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.286071097774336
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.27485488752400883
+        },
+        {
+          "epoch": 6,
+          "training_loss": 0.26011028063644626
+        },
+        {
+          "epoch": 7,
+          "training_loss": 0.25251033090844144
+        },
+        {
+          "epoch": 8,
+          "training_loss": 0.24616315933595975
+        },
+        {
+          "epoch": 9,
+          "training_loss": 0.24130063964290005
+        },
+        {
+          "epoch": 10,
+          "training_loss": 0.24198404392679224
+        }
+      ],
+      "training_time_seconds_this_notebook": null,
+      "original_training_time_seconds": 4.20691429999988,
+      "train_scoring_seconds": 0.9870761999991373,
+      "validation_scoring_seconds": 1.7351373999990756,
+      "test_partition_evaluated": false
+    },
+    {
+      "score_summary": [
+        {
+          "dataset_split": "train",
+          "total_observations": 214850,
+          "scored_observations": 209640,
+          "mean_anomaly_score": 0.30271376666726657,
+          "maximum_anomaly_score": 414.8895263671875,
+          "threshold_exceedances": 1048,
+          "exceedance_percentage": 0.49990459835909173
+        },
+        {
+          "dataset_split": "validation",
+          "total_observations": 429182,
+          "scored_observations": 402148,
+          "mean_anomaly_score": 2.262849947719723,
+          "maximum_anomaly_score": 475.33282470703125,
+          "threshold_exceedances": 34243,
+          "exceedance_percentage": 8.515024319404796
+        }
+      ],
+      "evaluation_summary": [
+        {
+          "dataset_split": "train",
+          "evaluation_region": "unreported",
+          "observations": 214850,
+          "scored_observations": 209640,
+          "threshold_exceedances": 1048,
+          "alert_observations": 13,
+          "alert_episodes_started": 12,
+          "alert_occupancy_pct": 0.006201106659034535,
+          "median_score_to_threshold": 0.002998146807791256,
+          "maximum_anomaly_score": 414.8895263671875
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "unreported",
+          "observations": 414224,
+          "scored_observations": 392007,
+          "threshold_exceedances": 25841,
+          "alert_observations": 18921,
+          "alert_episodes_started": 1666,
+          "alert_occupancy_pct": 4.8266995232228,
+          "median_score_to_threshold": 0.010026204694478132,
+          "maximum_anomaly_score": 475.33282470703125
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "warning_window",
+          "observations": 6301,
+          "scored_observations": 1757,
+          "threshold_exceedances": 18,
+          "alert_observations": 1,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 0.056915196357427436,
+          "median_score_to_threshold": 0.004730052923751431,
+          "maximum_anomaly_score": 380.42724609375
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "failure",
+          "observations": 8657,
+          "scored_observations": 8384,
+          "threshold_exceedances": 8384,
+          "alert_observations": 8382,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 99.97614503816794,
+          "median_score_to_threshold": 6.547438829190197,
+          "maximum_anomaly_score": 150.24961853027344
+        }
+      ],
+      "failure_event": {
+        "failure_scored_observations": 8384,
+        "warning_scored_observations": 1757,
+        "first_ready_timestamp": "2020-04-18 00:54:03",
+        "first_active_failure_alert": "2020-04-18 00:54:23",
+        "first_warning_alert": "2020-04-17 09:27:26",
+        "failure_detected": true,
+        "failure_evaluable": true,
+        "early_warning_generated": true,
+        "candidate_warning_lead_minutes": 872.5666666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "delay_after_first_ready_minutes": 0.3333333333333333
+      },
+      "alert_burden": [
+        {
+          "dataset_split": "train",
+          "unreported_alert_episodes": 12,
+          "monitored_seconds": 2077823.0,
+          "unreported_alerts_per_monitored_day": 0.49898379217094047
+        },
+        {
+          "dataset_split": "validation",
+          "unreported_alert_episodes": 1666,
+          "monitored_seconds": 3885119.0,
+          "unreported_alerts_per_monitored_day": 37.04967595587162
+        }
+      ],
+      "state_conditioned_alert_metrics": [
+        {
+          "comp": 0,
+          "observations": 58058,
+          "exceedance_pct": 43.56850046505219,
+          "alert_occupancy_pct": 32.38657893830308
+        },
+        {
+          "comp": 1,
+          "observations": 333949,
+          "exceedance_pct": 0.16349801915861406,
+          "alert_occupancy_pct": 0.03533473674123893
+        }
+      ],
+      "reconstruction_error_contributions": [
+        {
+          "region": "failure",
+          "sensor": "tp2",
+          "observations": 8384,
+          "mean_squared_error": 11.971852727262801,
+          "error_share_pct": 2.686604291283314
+        },
+        {
+          "region": "failure",
+          "sensor": "tp3",
+          "observations": 8384,
+          "mean_squared_error": 1.0496964482758644,
+          "error_share_pct": 0.23556245192197342
+        },
+        {
+          "region": "failure",
+          "sensor": "h1",
+          "observations": 8384,
+          "mean_squared_error": 11.125722892411792,
+          "error_share_pct": 2.4967242370359957
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_pressure",
+          "observations": 8384,
+          "mean_squared_error": 331.8232928896678,
+          "error_share_pct": 74.46448790628963
+        },
+        {
+          "region": "failure",
+          "sensor": "reservoirs",
+          "observations": 8384,
+          "mean_squared_error": 0.8781379945535359,
+          "error_share_pct": 0.19706300756055606
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_temperature",
+          "observations": 8384,
+          "mean_squared_error": 17.550871285887165,
+          "error_share_pct": 3.9385922285068284
+        },
+        {
+          "region": "failure",
+          "sensor": "motor_current",
+          "observations": 8384,
+          "mean_squared_error": 6.072770677990358,
+          "error_share_pct": 1.362790884180765
+        },
+        {
+          "region": "failure",
+          "sensor": "comp",
+          "observations": 8384,
+          "mean_squared_error": 14.138323509169899,
+          "error_share_pct": 3.1727821479785394
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_eletric",
+          "observations": 8384,
+          "mean_squared_error": 14.056440492508976,
+          "error_share_pct": 3.154406774595981
+        },
+        {
+          "region": "failure",
+          "sensor": "towers",
+          "observations": 8384,
+          "mean_squared_error": 15.314497855008279,
+          "error_share_pct": 3.436727513563505
+        },
+        {
+          "region": "failure",
+          "sensor": "mpg",
+          "observations": 8384,
+          "mean_squared_error": 13.8883773793701,
+          "error_share_pct": 3.1166917198545274
+        },
+        {
+          "region": "failure",
+          "sensor": "pressure_switch",
+          "observations": 8384,
+          "mean_squared_error": 7.742820312825962,
+          "error_share_pct": 1.737566837228368
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp2",
+          "observations": 1757,
+          "mean_squared_error": 0.15889931280735162,
+          "error_share_pct": 1.5205084122031067
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp3",
+          "observations": 1757,
+          "mean_squared_error": 0.10559833624095324,
+          "error_share_pct": 1.0104710695866082
+        },
+        {
+          "region": "warning_window",
+          "sensor": "h1",
+          "observations": 1757,
+          "mean_squared_error": 0.20328491008095848,
+          "error_share_pct": 1.9452344405466109
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_pressure",
+          "observations": 1757,
+          "mean_squared_error": 2.081542130974945,
+          "error_share_pct": 19.918288283221283
+        },
+        {
+          "region": "warning_window",
+          "sensor": "reservoirs",
+          "observations": 1757,
+          "mean_squared_error": 0.11277639384241493,
+          "error_share_pct": 1.0791579428868934
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_temperature",
+          "observations": 1757,
+          "mean_squared_error": 0.20768717312277624,
+          "error_share_pct": 1.9873597201941702
+        },
+        {
+          "region": "warning_window",
+          "sensor": "motor_current",
+          "observations": 1757,
+          "mean_squared_error": 0.2772057178783916,
+          "error_share_pct": 2.652583063439119
+        },
+        {
+          "region": "warning_window",
+          "sensor": "comp",
+          "observations": 1757,
+          "mean_squared_error": 0.24145254580617148,
+          "error_share_pct": 2.3104607600867744
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_eletric",
+          "observations": 1757,
+          "mean_squared_error": 0.19491357253919964,
+          "error_share_pct": 1.8651290648294219
+        },
+        {
+          "region": "warning_window",
+          "sensor": "towers",
+          "observations": 1757,
+          "mean_squared_error": 0.7378527662537765,
+          "error_share_pct": 7.060517243497441
+        },
+        {
+          "region": "warning_window",
+          "sensor": "mpg",
+          "observations": 1757,
+          "mean_squared_error": 0.2430638180327485,
+          "error_share_pct": 2.325879033026884
+        },
+        {
+          "region": "warning_window",
+          "sensor": "pressure_switch",
+          "observations": 1757,
+          "mean_squared_error": 5.8861300108725,
+          "error_share_pct": 56.3244109664817
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp2",
+          "observations": 18921,
+          "mean_squared_error": 10.075901439301923,
+          "error_share_pct": 4.681723289773502
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp3",
+          "observations": 18921,
+          "mean_squared_error": 2.9618501610930745,
+          "error_share_pct": 1.376210651080917
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "h1",
+          "observations": 18921,
+          "mean_squared_error": 10.75127224174182,
+          "error_share_pct": 4.995531362834105
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_pressure",
+          "observations": 18921,
+          "mean_squared_error": 109.61390174176042,
+          "error_share_pct": 50.931617360371696
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "reservoirs",
+          "observations": 18921,
+          "mean_squared_error": 2.8759552393462786,
+          "error_share_pct": 1.3362999534586992
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_temperature",
+          "observations": 18921,
+          "mean_squared_error": 16.389340328029604,
+          "error_share_pct": 7.615234902801542
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "motor_current",
+          "observations": 18921,
+          "mean_squared_error": 1.4419866842059976,
+          "error_share_pct": 0.6700127709326034
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "comp",
+          "observations": 18921,
+          "mean_squared_error": 9.952890553575461,
+          "error_share_pct": 4.624566822724819
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_eletric",
+          "observations": 18921,
+          "mean_squared_error": 9.800769516940337,
+          "error_share_pct": 4.553884452083399
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "towers",
+          "observations": 18921,
+          "mean_squared_error": 12.40219601654234,
+          "error_share_pct": 5.762625834002321
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "mpg",
+          "observations": 18921,
+          "mean_squared_error": 10.307103508369277,
+          "error_share_pct": 4.789150314334735
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "pressure_switch",
+          "observations": 18921,
+          "mean_squared_error": 18.6446234477463,
+          "error_share_pct": 8.663142285601646
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp2",
+          "observations": 373086,
+          "mean_squared_error": 0.24489550538213062,
+          "error_share_pct": 2.953526076415481
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp3",
+          "observations": 373086,
+          "mean_squared_error": 0.22031772437775327,
+          "error_share_pct": 2.6571093782666613
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "h1",
+          "observations": 373086,
+          "mean_squared_error": 0.3499866019827644,
+          "error_share_pct": 4.220961727081034
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_pressure",
+          "observations": 373086,
+          "mean_squared_error": 1.654305175375132,
+          "error_share_pct": 19.951503259300154
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "reservoirs",
+          "observations": 373086,
+          "mean_squared_error": 0.22400021225503228,
+          "error_share_pct": 2.7015214794796107
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_temperature",
+          "observations": 373086,
+          "mean_squared_error": 0.7604407936801244,
+          "error_share_pct": 9.17118389004217
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "motor_current",
+          "observations": 373086,
+          "mean_squared_error": 0.2912205595497561,
+          "error_share_pct": 3.512222550905474
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "comp",
+          "observations": 373086,
+          "mean_squared_error": 0.32575903846613147,
+          "error_share_pct": 3.9287687752229266
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_eletric",
+          "observations": 373086,
+          "mean_squared_error": 0.32629571502867255,
+          "error_share_pct": 3.935241283648889
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "towers",
+          "observations": 373086,
+          "mean_squared_error": 0.9575061744646786,
+          "error_share_pct": 11.54786181231651
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "mpg",
+          "observations": 373086,
+          "mean_squared_error": 0.330377510306497,
+          "error_share_pct": 3.9844691727962727
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "pressure_switch",
+          "observations": 373086,
+          "mean_squared_error": 2.606526721712668,
+          "error_share_pct": 31.435630594524817
+        }
+      ],
+      "model_parameters": {
+        "experiment": "A02",
+        "description": "Remove constant sensors",
+        "architecture": "GRU_autoencoder",
+        "feature_names": [
+          "tp2",
+          "tp3",
+          "h1",
+          "dv_pressure",
+          "reservoirs",
+          "oil_temperature",
+          "motor_current",
+          "comp",
+          "dv_eletric",
+          "towers",
+          "mpg",
+          "pressure_switch"
+        ],
+        "input_dim": 12,
+        "hidden_dim": 32,
+        "latent_dim": 8,
+        "sequence_length": 60,
+        "training_stride": 5,
+        "training_windows": 41938,
+        "trainable_parameters": 9108,
+        "epochs": 10,
+        "batch_size": 512,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "seed": 42,
+        "score_definition": "last_timestep_mean_squared_reconstruction_error",
+        "training_loss_definition": "full_window_mean_squared_reconstruction_error",
+        "threshold_percentile": 0.995,
+        "threshold_method": "numpy_inverted_cdf",
+        "threshold": 5.871091842651367,
+        "recomputed_training_quantile": 5.871091842651367,
+        "confirmation_readings": 3,
+        "preprocessing": {
+          "mode": "standard",
+          "feature_names": [
+            "tp2",
+            "tp3",
+            "h1",
+            "dv_pressure",
+            "reservoirs",
+            "oil_temperature",
+            "motor_current",
+            "comp",
+            "dv_eletric",
+            "towers",
+            "mpg",
+            "pressure_switch"
+          ],
+          "mean": [
+            0.5433245277175771,
+            8.959444362174189,
+            8.389796889433125,
+            -0.015534935970877756,
+            8.96153050963375,
+            56.42564717938576,
+            1.2459365344739615,
+            0.9387330662087388,
+            0.06127647395535203,
+            0.9694762449914138,
+            0.9387330662087388,
+            0.9992272467086434
+          ],
+          "scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            0.2398192999223487,
+            0.23983675217747102,
+            0.17202341523422968,
+            0.2398192999223487,
+            0.027787697704300385
+          ],
+          "variance": [
+            4.874721754679039,
+            0.30547075006629215,
+            4.877784242778258,
+            0.0111996728920808,
+            0.30484660129900565,
+            10.574413971415764,
+            3.8570035072655418,
+            0.05751329661524545,
+            0.05752166769503766,
+            0.0295920553888482,
+            0.05751329661524545,
+            0.0007721561437055808
+          ],
+          "unmodified_fitted_scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            0.2398192999223487,
+            0.23983675217747102,
+            0.17202341523422968,
+            0.2398192999223487,
+            0.027787697704300385
+          ],
+          "fitted_observations": 209640,
+          "fit_population": "model_ready_train_only"
+        },
+        "restored_control": false,
+        "source_gold_version": 0,
+        "checkpoint_sha256": "88653525237ad7730e1d4a78840ba9c7bcc2a1c36eacf0053fa59129c0b2054d"
+      },
+      "experiment": "A02",
+      "description": "Remove constant sensors",
+      "retrained": true,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_loss": 0.8729762919522519
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.6168356794355663
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.3998163682923614
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.3560073849463464
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.34493132218781775
+        },
+        {
+          "epoch": 6,
+          "training_loss": 0.32893613625524426
+        },
+        {
+          "epoch": 7,
+          "training_loss": 0.32476997676510355
+        },
+        {
+          "epoch": 8,
+          "training_loss": 0.3144251007146661
+        },
+        {
+          "epoch": 9,
+          "training_loss": 0.3083656367524407
+        },
+        {
+          "epoch": 10,
+          "training_loss": 0.30894452662044763
+        }
+      ],
+      "training_time_seconds_this_notebook": 4.294335799999317,
+      "original_training_time_seconds": null,
+      "train_scoring_seconds": 0.765165299999353,
+      "validation_scoring_seconds": 1.5165164999998524,
+      "test_partition_evaluated": false
+    },
+    {
+      "score_summary": [
+        {
+          "dataset_split": "train",
+          "total_observations": 214850,
+          "scored_observations": 209640,
+          "mean_anomaly_score": 0.18833127997708513,
+          "maximum_anomaly_score": 264.2028503417969,
+          "threshold_exceedances": 1048,
+          "exceedance_percentage": 0.49990459835909173
+        },
+        {
+          "dataset_split": "validation",
+          "total_observations": 429182,
+          "scored_observations": 402148,
+          "mean_anomaly_score": 1.8797049300583402,
+          "maximum_anomaly_score": 398.6943054199219,
+          "threshold_exceedances": 39650,
+          "exceedance_percentage": 9.859554193978335
+        }
+      ],
+      "evaluation_summary": [
+        {
+          "dataset_split": "train",
+          "evaluation_region": "unreported",
+          "observations": 214850,
+          "scored_observations": 209640,
+          "threshold_exceedances": 1048,
+          "alert_observations": 18,
+          "alert_episodes_started": 14,
+          "alert_occupancy_pct": 0.008586147681740127,
+          "median_score_to_threshold": 0.004518586911590471,
+          "maximum_anomaly_score": 264.2028503417969
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "unreported",
+          "observations": 414224,
+          "scored_observations": 392007,
+          "threshold_exceedances": 31229,
+          "alert_observations": 25433,
+          "alert_episodes_started": 1045,
+          "alert_occupancy_pct": 6.487894348825404,
+          "median_score_to_threshold": 0.013346550049976317,
+          "maximum_anomaly_score": 398.6943054199219
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "warning_window",
+          "observations": 6301,
+          "scored_observations": 1757,
+          "threshold_exceedances": 37,
+          "alert_observations": 16,
+          "alert_episodes_started": 3,
+          "alert_occupancy_pct": 0.910643141718839,
+          "median_score_to_threshold": 0.005923459707075573,
+          "maximum_anomaly_score": 241.52857971191406
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "failure",
+          "observations": 8657,
+          "scored_observations": 8384,
+          "threshold_exceedances": 8384,
+          "alert_observations": 8382,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 99.97614503816794,
+          "median_score_to_threshold": 7.027557150990232,
+          "maximum_anomaly_score": 35.15000534057617
+        }
+      ],
+      "failure_event": {
+        "failure_scored_observations": 8384,
+        "warning_scored_observations": 1757,
+        "first_ready_timestamp": "2020-04-18 00:54:03",
+        "first_active_failure_alert": "2020-04-18 00:54:23",
+        "first_warning_alert": "2020-04-17 00:17:35",
+        "failure_detected": true,
+        "failure_evaluable": true,
+        "early_warning_generated": true,
+        "candidate_warning_lead_minutes": 1422.4166666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "delay_after_first_ready_minutes": 0.3333333333333333
+      },
+      "alert_burden": [
+        {
+          "dataset_split": "train",
+          "unreported_alert_episodes": 14,
+          "monitored_seconds": 2077823.0,
+          "unreported_alerts_per_monitored_day": 0.5821477575327639
+        },
+        {
+          "dataset_split": "validation",
+          "unreported_alert_episodes": 1045,
+          "monitored_seconds": 3885119.0,
+          "unreported_alerts_per_monitored_day": 23.239442601372055
+        }
+      ],
+      "state_conditioned_alert_metrics": [
+        {
+          "comp": 0,
+          "observations": 58058,
+          "exceedance_pct": 52.87815632643219,
+          "alert_occupancy_pct": 43.47376761169864
+        },
+        {
+          "comp": 1,
+          "observations": 333949,
+          "exceedance_pct": 0.15840742149250334,
+          "alert_occupancy_pct": 0.05779325585643317
+        }
+      ],
+      "reconstruction_error_contributions": [
+        {
+          "region": "failure",
+          "sensor": "tp2",
+          "observations": 8384,
+          "mean_squared_error": 12.783939173658386,
+          "error_share_pct": 2.984919452990473
+        },
+        {
+          "region": "failure",
+          "sensor": "tp3",
+          "observations": 8384,
+          "mean_squared_error": 0.4214509433255515,
+          "error_share_pct": 0.09840449818517263
+        },
+        {
+          "region": "failure",
+          "sensor": "h1",
+          "observations": 8384,
+          "mean_squared_error": 12.523628625137205,
+          "error_share_pct": 2.924139594017072
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_pressure",
+          "observations": 8384,
+          "mean_squared_error": 323.349034346697,
+          "error_share_pct": 75.49870267811491
+        },
+        {
+          "region": "failure",
+          "sensor": "reservoirs",
+          "observations": 8384,
+          "mean_squared_error": 0.4097795478803972,
+          "error_share_pct": 0.09567934634937773
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_temperature",
+          "observations": 8384,
+          "mean_squared_error": 8.994117769348712,
+          "error_share_pct": 2.1000347958111814
+        },
+        {
+          "region": "failure",
+          "sensor": "motor_current",
+          "observations": 8384,
+          "mean_squared_error": 5.903429749869663,
+          "error_share_pct": 1.3783906556797199
+        },
+        {
+          "region": "failure",
+          "sensor": "comp",
+          "observations": 8384,
+          "mean_squared_error": 16.12547723573583,
+          "error_share_pct": 3.765134520420953
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_eletric",
+          "observations": 8384,
+          "mean_squared_error": 16.675718252667945,
+          "error_share_pct": 3.893610187659592
+        },
+        {
+          "region": "failure",
+          "sensor": "towers",
+          "observations": 8384,
+          "mean_squared_error": 15.572241758720644,
+          "error_share_pct": 3.6359596772842027
+        },
+        {
+          "region": "failure",
+          "sensor": "mpg",
+          "observations": 8384,
+          "mean_squared_error": 15.478773123321643,
+          "error_share_pct": 3.6141357039175404
+        },
+        {
+          "region": "failure",
+          "sensor": "lps",
+          "observations": 8384,
+          "mean_squared_error": 0.00012824934284116568,
+          "error_share_pct": 2.9944913932994707e-05
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_level",
+          "observations": 8384,
+          "mean_squared_error": 0.023566110003855122,
+          "error_share_pct": 0.005502446407658436
+        },
+        {
+          "region": "failure",
+          "sensor": "caudal_impulses",
+          "observations": 8384,
+          "mean_squared_error": 0.022941037058965337,
+          "error_share_pct": 0.005356498248222254
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp2",
+          "observations": 1757,
+          "mean_squared_error": 0.3043760378739443,
+          "error_share_pct": 5.342327997175739
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp3",
+          "observations": 1757,
+          "mean_squared_error": 0.1450203415744156,
+          "error_share_pct": 2.5453588145918578
+        },
+        {
+          "region": "warning_window",
+          "sensor": "h1",
+          "observations": 1757,
+          "mean_squared_error": 0.36065316946399056,
+          "error_share_pct": 6.330089378768992
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_pressure",
+          "observations": 1757,
+          "mean_squared_error": 2.1330298044006373,
+          "error_share_pct": 37.438376957844284
+        },
+        {
+          "region": "warning_window",
+          "sensor": "reservoirs",
+          "observations": 1757,
+          "mean_squared_error": 0.15111589434877418,
+          "error_share_pct": 2.652346350378773
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_temperature",
+          "observations": 1757,
+          "mean_squared_error": 0.2770764955030522,
+          "error_share_pct": 4.863173624391301
+        },
+        {
+          "region": "warning_window",
+          "sensor": "motor_current",
+          "observations": 1757,
+          "mean_squared_error": 0.27070342011818604,
+          "error_share_pct": 4.751315084887011
+        },
+        {
+          "region": "warning_window",
+          "sensor": "comp",
+          "observations": 1757,
+          "mean_squared_error": 0.3830635661906984,
+          "error_share_pct": 6.723430755761652
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_eletric",
+          "observations": 1757,
+          "mean_squared_error": 0.3390342520375446,
+          "error_share_pct": 5.950639837856824
+        },
+        {
+          "region": "warning_window",
+          "sensor": "towers",
+          "observations": 1757,
+          "mean_squared_error": 0.9491391142434985,
+          "error_share_pct": 16.659039583587692
+        },
+        {
+          "region": "warning_window",
+          "sensor": "mpg",
+          "observations": 1757,
+          "mean_squared_error": 0.37623228079494386,
+          "error_share_pct": 6.603529834909426
+        },
+        {
+          "region": "warning_window",
+          "sensor": "lps",
+          "observations": 1757,
+          "mean_squared_error": 0.0004705233533647458,
+          "error_share_pct": 0.008258501889844977
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_level",
+          "observations": 1757,
+          "mean_squared_error": 0.0037174913766511524,
+          "error_share_pct": 0.06524842888245942
+        },
+        {
+          "region": "warning_window",
+          "sensor": "caudal_impulses",
+          "observations": 1757,
+          "mean_squared_error": 0.0038095859791795667,
+          "error_share_pct": 0.06686484907411748
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp2",
+          "observations": 25433,
+          "mean_squared_error": 16.050335790961604,
+          "error_share_pct": 7.886493781662307
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp3",
+          "observations": 25433,
+          "mean_squared_error": 1.2984827674206878,
+          "error_share_pct": 0.6380225563022561
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "h1",
+          "observations": 25433,
+          "mean_squared_error": 15.2073362237792,
+          "error_share_pct": 7.472277472974739
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_pressure",
+          "observations": 25433,
+          "mean_squared_error": 89.45695005887282,
+          "error_share_pct": 43.95557136960734
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "reservoirs",
+          "observations": 25433,
+          "mean_squared_error": 1.2838735661734535,
+          "error_share_pct": 0.6308441784607004
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_temperature",
+          "observations": 25433,
+          "mean_squared_error": 4.6621042341244125,
+          "error_share_pct": 2.2907717651981208
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "motor_current",
+          "observations": 25433,
+          "mean_squared_error": 4.520812477124623,
+          "error_share_pct": 2.221346640547054
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "comp",
+          "observations": 25433,
+          "mean_squared_error": 18.28140913178344,
+          "error_share_pct": 8.982754087863027
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_eletric",
+          "observations": 25433,
+          "mean_squared_error": 18.375711370118132,
+          "error_share_pct": 9.029090440317546
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "towers",
+          "observations": 25433,
+          "mean_squared_error": 16.58753222240384,
+          "error_share_pct": 8.15045064657015
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "mpg",
+          "observations": 25433,
+          "mean_squared_error": 17.648732661127703,
+          "error_share_pct": 8.671882146203071
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "lps",
+          "observations": 25433,
+          "mean_squared_error": 0.009348834357421789,
+          "error_share_pct": 0.004593643708508393
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_level",
+          "observations": 25433,
+          "mean_squared_error": 0.018811722908539986,
+          "error_share_pct": 0.009243329091226852
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "caudal_impulses",
+          "observations": 25433,
+          "mean_squared_error": 0.11530840084054597,
+          "error_share_pct": 0.056657941493939795
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp2",
+          "observations": 366574,
+          "mean_squared_error": 0.23962441647105043,
+          "error_share_pct": 4.863558174718823
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp3",
+          "observations": 366574,
+          "mean_squared_error": 0.25305381114413117,
+          "error_share_pct": 5.1361290721493775
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "h1",
+          "observations": 366574,
+          "mean_squared_error": 0.3552936017058191,
+          "error_share_pct": 7.211248029102213
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_pressure",
+          "observations": 366574,
+          "mean_squared_error": 1.0713315120835651,
+          "error_share_pct": 21.744374843610277
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "reservoirs",
+          "observations": 366574,
+          "mean_squared_error": 0.25567269402969617,
+          "error_share_pct": 5.189283460397037
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_temperature",
+          "observations": 366574,
+          "mean_squared_error": 0.3202567087284696,
+          "error_share_pct": 6.500118630160834
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "motor_current",
+          "observations": 366574,
+          "mean_squared_error": 0.3151404068917499,
+          "error_share_pct": 6.396275157159353
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "comp",
+          "observations": 366574,
+          "mean_squared_error": 0.32530076695694154,
+          "error_share_pct": 6.602495804374239
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_eletric",
+          "observations": 366574,
+          "mean_squared_error": 0.33321734383450347,
+          "error_share_pct": 6.763175307555453
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "towers",
+          "observations": 366574,
+          "mean_squared_error": 0.9257703414324667,
+          "error_share_pct": 18.789979661901736
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "mpg",
+          "observations": 366574,
+          "mean_squared_error": 0.32577794105542063,
+          "error_share_pct": 6.612180810692044
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "lps",
+          "observations": 366574,
+          "mean_squared_error": 0.002337437720688197,
+          "error_share_pct": 0.04744201155195151
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_level",
+          "observations": 366574,
+          "mean_squared_error": 0.002420612441862319,
+          "error_share_pct": 0.04913017464089629
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "caudal_impulses",
+          "observations": 366574,
+          "mean_squared_error": 0.20173877313336663,
+          "error_share_pct": 4.094608861985768
+        }
+      ],
+      "model_parameters": {
+        "experiment": "A03",
+        "description": "Remove pressure_switch",
+        "architecture": "GRU_autoencoder",
+        "feature_names": [
+          "tp2",
+          "tp3",
+          "h1",
+          "dv_pressure",
+          "reservoirs",
+          "oil_temperature",
+          "motor_current",
+          "comp",
+          "dv_eletric",
+          "towers",
+          "mpg",
+          "lps",
+          "oil_level",
+          "caudal_impulses"
+        ],
+        "input_dim": 14,
+        "hidden_dim": 32,
+        "latent_dim": 8,
+        "sequence_length": 60,
+        "training_stride": 5,
+        "training_windows": 41938,
+        "trainable_parameters": 9366,
+        "epochs": 10,
+        "batch_size": 512,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "seed": 42,
+        "score_definition": "last_timestep_mean_squared_reconstruction_error",
+        "training_loss_definition": "full_window_mean_squared_reconstruction_error",
+        "threshold_percentile": 0.995,
+        "threshold_method": "numpy_inverted_cdf",
+        "threshold": 4.586484909057617,
+        "recomputed_training_quantile": 4.586484909057617,
+        "confirmation_readings": 3,
+        "preprocessing": {
+          "mode": "standard",
+          "feature_names": [
+            "tp2",
+            "tp3",
+            "h1",
+            "dv_pressure",
+            "reservoirs",
+            "oil_temperature",
+            "motor_current",
+            "comp",
+            "dv_eletric",
+            "towers",
+            "mpg",
+            "lps",
+            "oil_level",
+            "caudal_impulses"
+          ],
+          "mean": [
+            0.5433245277175771,
+            8.959444362174189,
+            8.389796889433125,
+            -0.015534935970877756,
+            8.96153050963375,
+            56.42564717938576,
+            1.2459365344739615,
+            0.9387330662087388,
+            0.06127647395535203,
+            0.9694762449914138,
+            0.9387330662087388,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            0.2398192999223487,
+            0.23983675217747102,
+            0.17202341523422968,
+            0.2398192999223487,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "variance": [
+            4.874721754679039,
+            0.30547075006629215,
+            4.877784242778258,
+            0.0111996728920808,
+            0.30484660129900565,
+            10.574413971415764,
+            3.8570035072655418,
+            0.05751329661524545,
+            0.05752166769503766,
+            0.0295920553888482,
+            0.05751329661524545,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unmodified_fitted_scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            0.2398192999223487,
+            0.23983675217747102,
+            0.17202341523422968,
+            0.2398192999223487,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fitted_observations": 209640,
+          "fit_population": "model_ready_train_only"
+        },
+        "restored_control": false,
+        "source_gold_version": 0,
+        "checkpoint_sha256": "39a32258265672fc61af21eb5c919f6eaa877b38a07b3b8bdba8f846eba6edee"
+      },
+      "experiment": "A03",
+      "description": "Remove pressure_switch",
+      "retrained": true,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_loss": 0.6947184853915567
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.4488836916536555
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.264166398740041
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.22987912180904804
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.21824682116895067
+        },
+        {
+          "epoch": 6,
+          "training_loss": 0.20814270377542857
+        },
+        {
+          "epoch": 7,
+          "training_loss": 0.20008602773485462
+        },
+        {
+          "epoch": 8,
+          "training_loss": 0.1933132261378928
+        },
+        {
+          "epoch": 9,
+          "training_loss": 0.18907494909449865
+        },
+        {
+          "epoch": 10,
+          "training_loss": 0.1838452450618751
+        }
+      ],
+      "training_time_seconds_this_notebook": 4.119214300000749,
+      "original_training_time_seconds": null,
+      "train_scoring_seconds": 0.7691320999983873,
+      "validation_scoring_seconds": 1.5307453000004898,
+      "test_partition_evaluated": false
+    },
+    {
+      "score_summary": [
+        {
+          "dataset_split": "train",
+          "total_observations": 214850,
+          "scored_observations": 209640,
+          "mean_anomaly_score": 0.2297897796765639,
+          "maximum_anomaly_score": 333.5016174316406,
+          "threshold_exceedances": 1048,
+          "exceedance_percentage": 0.49990459835909173
+        },
+        {
+          "dataset_split": "validation",
+          "total_observations": 429182,
+          "scored_observations": 402148,
+          "mean_anomaly_score": 1.825786070069971,
+          "maximum_anomaly_score": 520.6339111328125,
+          "threshold_exceedances": 33450,
+          "exceedance_percentage": 8.31783323552523
+        }
+      ],
+      "evaluation_summary": [
+        {
+          "dataset_split": "train",
+          "evaluation_region": "unreported",
+          "observations": 214850,
+          "scored_observations": 209640,
+          "threshold_exceedances": 1048,
+          "alert_observations": 46,
+          "alert_episodes_started": 28,
+          "alert_occupancy_pct": 0.021942377408891434,
+          "median_score_to_threshold": 0.0038694464873997927,
+          "maximum_anomaly_score": 333.5016174316406
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "unreported",
+          "observations": 414224,
+          "scored_observations": 392007,
+          "threshold_exceedances": 25048,
+          "alert_observations": 18828,
+          "alert_episodes_started": 1661,
+          "alert_occupancy_pct": 4.80297545707092,
+          "median_score_to_threshold": 0.00934727455871548,
+          "maximum_anomaly_score": 520.6339111328125
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "warning_window",
+          "observations": 6301,
+          "scored_observations": 1757,
+          "threshold_exceedances": 18,
+          "alert_observations": 1,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 0.056915196357427436,
+          "median_score_to_threshold": 0.005025565890809741,
+          "maximum_anomaly_score": 303.4901428222656
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "failure",
+          "observations": 8657,
+          "scored_observations": 8384,
+          "threshold_exceedances": 8384,
+          "alert_observations": 8382,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 99.97614503816794,
+          "median_score_to_threshold": 6.099411752180371,
+          "maximum_anomaly_score": 41.25383377075195
+        }
+      ],
+      "failure_event": {
+        "failure_scored_observations": 8384,
+        "warning_scored_observations": 1757,
+        "first_ready_timestamp": "2020-04-18 00:54:03",
+        "first_active_failure_alert": "2020-04-18 00:54:23",
+        "first_warning_alert": "2020-04-17 09:27:26",
+        "failure_detected": true,
+        "failure_evaluable": true,
+        "early_warning_generated": true,
+        "candidate_warning_lead_minutes": 872.5666666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "delay_after_first_ready_minutes": 0.3333333333333333
+      },
+      "alert_burden": [
+        {
+          "dataset_split": "train",
+          "unreported_alert_episodes": 28,
+          "monitored_seconds": 2077823.0,
+          "unreported_alerts_per_monitored_day": 1.1642955150655279
+        },
+        {
+          "dataset_split": "validation",
+          "unreported_alert_episodes": 1661,
+          "monitored_seconds": 3885119.0,
+          "unreported_alerts_per_monitored_day": 36.938482450601896
+        }
+      ],
+      "state_conditioned_alert_metrics": [
+        {
+          "comp": 0,
+          "observations": 58058,
+          "exceedance_pct": 42.05449722691102,
+          "alert_occupancy_pct": 32.22983912639085
+        },
+        {
+          "comp": 1,
+          "observations": 333949,
+          "exceedance_pct": 0.18925045441070343,
+          "alert_occupancy_pct": 0.034735842898167085
+        }
+      ],
+      "reconstruction_error_contributions": [
+        {
+          "region": "failure",
+          "sensor": "tp2",
+          "observations": 8384,
+          "mean_squared_error": 5.037837420762611,
+          "error_share_pct": 1.3652034920961307
+        },
+        {
+          "region": "failure",
+          "sensor": "tp3",
+          "observations": 8384,
+          "mean_squared_error": 3.5983447522801955,
+          "error_share_pct": 0.9751153940245805
+        },
+        {
+          "region": "failure",
+          "sensor": "h1",
+          "observations": 8384,
+          "mean_squared_error": 8.685571958613938,
+          "error_share_pct": 2.3537030234209144
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_pressure",
+          "observations": 8384,
+          "mean_squared_error": 309.65612527250335,
+          "error_share_pct": 83.9137090507746
+        },
+        {
+          "region": "failure",
+          "sensor": "reservoirs",
+          "observations": 8384,
+          "mean_squared_error": 2.886071146479298,
+          "error_share_pct": 0.7820963795641872
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_temperature",
+          "observations": 8384,
+          "mean_squared_error": 10.86170135259287,
+          "error_share_pct": 2.9434122974179613
+        },
+        {
+          "region": "failure",
+          "sensor": "motor_current",
+          "observations": 8384,
+          "mean_squared_error": 0.37061379800590055,
+          "error_share_pct": 0.10043262793106858
+        },
+        {
+          "region": "failure",
+          "sensor": "comp",
+          "observations": 8384,
+          "mean_squared_error": 6.558883506968219,
+          "error_share_pct": 1.7773917496943106
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_eletric",
+          "observations": 8384,
+          "mean_squared_error": 7.068372297405536,
+          "error_share_pct": 1.9154581098793853
+        },
+        {
+          "region": "failure",
+          "sensor": "towers",
+          "observations": 8384,
+          "mean_squared_error": 7.4818003667181685,
+          "error_share_pct": 2.027492976592239
+        },
+        {
+          "region": "failure",
+          "sensor": "mpg",
+          "observations": 8384,
+          "mean_squared_error": 6.812004110884749,
+          "error_share_pct": 1.845984898604626
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp2",
+          "observations": 1757,
+          "mean_squared_error": 0.1034590960455692,
+          "error_share_pct": 2.3908473270457384
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp3",
+          "observations": 1757,
+          "mean_squared_error": 0.13182362407739445,
+          "error_share_pct": 3.0463262420938046
+        },
+        {
+          "region": "warning_window",
+          "sensor": "h1",
+          "observations": 1757,
+          "mean_squared_error": 0.1511658445428294,
+          "error_share_pct": 3.493307685644654
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_pressure",
+          "observations": 1757,
+          "mean_squared_error": 2.11464062353,
+          "error_share_pct": 48.86745656662402
+        },
+        {
+          "region": "warning_window",
+          "sensor": "reservoirs",
+          "observations": 1757,
+          "mean_squared_error": 0.1156385952511284,
+          "error_share_pct": 2.6723046781474835
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_temperature",
+          "observations": 1757,
+          "mean_squared_error": 0.2623477376241953,
+          "error_share_pct": 6.062621956208038
+        },
+        {
+          "region": "warning_window",
+          "sensor": "motor_current",
+          "observations": 1757,
+          "mean_squared_error": 0.12071558180244615,
+          "error_share_pct": 2.7896293039137747
+        },
+        {
+          "region": "warning_window",
+          "sensor": "comp",
+          "observations": 1757,
+          "mean_squared_error": 0.20210312128031704,
+          "error_share_pct": 4.670422667213517
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_eletric",
+          "observations": 1757,
+          "mean_squared_error": 0.14187713952231024,
+          "error_share_pct": 3.2786540068589534
+        },
+        {
+          "region": "warning_window",
+          "sensor": "towers",
+          "observations": 1757,
+          "mean_squared_error": 0.7770433325941377,
+          "error_share_pct": 17.956777564663152
+        },
+        {
+          "region": "warning_window",
+          "sensor": "mpg",
+          "observations": 1757,
+          "mean_squared_error": 0.20648361655874334,
+          "error_share_pct": 4.771652001586872
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp2",
+          "observations": 18828,
+          "mean_squared_error": 4.541662971141152,
+          "error_share_pct": 2.8248052401561505
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp3",
+          "observations": 18828,
+          "mean_squared_error": 1.2017554344665289,
+          "error_share_pct": 0.7474630042427418
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "h1",
+          "observations": 18828,
+          "mean_squared_error": 5.1849430204185465,
+          "error_share_pct": 3.2249099739581193
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_pressure",
+          "observations": 18828,
+          "mean_squared_error": 107.64970121747048,
+          "error_share_pct": 66.95552753090969
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "reservoirs",
+          "observations": 18828,
+          "mean_squared_error": 1.0560851793115138,
+          "error_share_pct": 0.6568596057273786
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_temperature",
+          "observations": 18828,
+          "mean_squared_error": 16.218449585363242,
+          "error_share_pct": 10.087485942276134
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "motor_current",
+          "observations": 18828,
+          "mean_squared_error": 1.1492169521038573,
+          "error_share_pct": 0.7147853306172512
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "comp",
+          "observations": 18828,
+          "mean_squared_error": 4.8793398452452115,
+          "error_share_pct": 3.0348321420882907
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_eletric",
+          "observations": 18828,
+          "mean_squared_error": 5.008149223761424,
+          "error_share_pct": 3.114948480470491
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "towers",
+          "observations": 18828,
+          "mean_squared_error": 9.105106471058228,
+          "error_share_pct": 5.663157445864468
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "mpg",
+          "observations": 18828,
+          "mean_squared_error": 4.783505213202219,
+          "error_share_pct": 2.9752253036893017
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp2",
+          "observations": 373179,
+          "mean_squared_error": 0.18486004867583575,
+          "error_share_pct": 3.5413205140846205
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp3",
+          "observations": 373179,
+          "mean_squared_error": 0.1815956915467702,
+          "error_share_pct": 3.478785991621469
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "h1",
+          "observations": 373179,
+          "mean_squared_error": 0.25795436091377155,
+          "error_share_pct": 4.941571077931544
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_pressure",
+          "observations": 373179,
+          "mean_squared_error": 1.7778331477255611,
+          "error_share_pct": 34.05753185589817
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "reservoirs",
+          "observations": 373179,
+          "mean_squared_error": 0.181180142809495,
+          "error_share_pct": 3.4708254221070947
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_temperature",
+          "observations": 373179,
+          "mean_squared_error": 0.6742089611448834,
+          "error_share_pct": 12.91566264308873
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "motor_current",
+          "observations": 373179,
+          "mean_squared_error": 0.17373837589945024,
+          "error_share_pct": 3.328265242077117
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "comp",
+          "observations": 373179,
+          "mean_squared_error": 0.24840846457587706,
+          "error_share_pct": 4.7587025848804
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_eletric",
+          "observations": 373179,
+          "mean_squared_error": 0.24898788553535625,
+          "error_share_pct": 4.769802416048856
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "towers",
+          "observations": 373179,
+          "mean_squared_error": 1.0365786502707655,
+          "error_share_pct": 19.857493628074817
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "mpg",
+          "observations": 373179,
+          "mean_squared_error": 0.25474231265406533,
+          "error_share_pct": 4.880038624187176
+        }
+      ],
+      "model_parameters": {
+        "experiment": "A04",
+        "description": "Remove constant and near-constant sensors",
+        "architecture": "GRU_autoencoder",
+        "feature_names": [
+          "tp2",
+          "tp3",
+          "h1",
+          "dv_pressure",
+          "reservoirs",
+          "oil_temperature",
+          "motor_current",
+          "comp",
+          "dv_eletric",
+          "towers",
+          "mpg"
+        ],
+        "input_dim": 11,
+        "hidden_dim": 32,
+        "latent_dim": 8,
+        "sequence_length": 60,
+        "training_stride": 5,
+        "training_windows": 41938,
+        "trainable_parameters": 8979,
+        "epochs": 10,
+        "batch_size": 512,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "seed": 42,
+        "score_definition": "last_timestep_mean_squared_reconstruction_error",
+        "training_loss_definition": "full_window_mean_squared_reconstruction_error",
+        "threshold_percentile": 0.995,
+        "threshold_method": "numpy_inverted_cdf",
+        "threshold": 5.799966335296631,
+        "recomputed_training_quantile": 5.799966335296631,
+        "confirmation_readings": 3,
+        "preprocessing": {
+          "mode": "standard",
+          "feature_names": [
+            "tp2",
+            "tp3",
+            "h1",
+            "dv_pressure",
+            "reservoirs",
+            "oil_temperature",
+            "motor_current",
+            "comp",
+            "dv_eletric",
+            "towers",
+            "mpg"
+          ],
+          "mean": [
+            0.5433245277175771,
+            8.959444362174189,
+            8.389796889433125,
+            -0.015534935970877756,
+            8.96153050963375,
+            56.42564717938576,
+            1.2459365344739615,
+            0.9387330662087388,
+            0.06127647395535203,
+            0.9694762449914138,
+            0.9387330662087388
+          ],
+          "scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            0.2398192999223487,
+            0.23983675217747102,
+            0.17202341523422968,
+            0.2398192999223487
+          ],
+          "variance": [
+            4.874721754679039,
+            0.30547075006629215,
+            4.877784242778258,
+            0.0111996728920808,
+            0.30484660129900565,
+            10.574413971415764,
+            3.8570035072655418,
+            0.05751329661524545,
+            0.05752166769503766,
+            0.0295920553888482,
+            0.05751329661524545
+          ],
+          "unmodified_fitted_scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            0.2398192999223487,
+            0.23983675217747102,
+            0.17202341523422968,
+            0.2398192999223487
+          ],
+          "fitted_observations": 209640,
+          "fit_population": "model_ready_train_only"
+        },
+        "restored_control": false,
+        "source_gold_version": 0,
+        "checkpoint_sha256": "c5d848162703c03a8cf4ac8bf769eb51ddd0d837fb231395a63f5c68dec2ba00"
+      },
+      "experiment": "A04",
+      "description": "Remove constant and near-constant sensors",
+      "retrained": true,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_loss": 0.8702814329579537
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.5983969504027425
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.33640105438861184
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.2916519471979248
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.27241563447083783
+        },
+        {
+          "epoch": 6,
+          "training_loss": 0.2626043172896326
+        },
+        {
+          "epoch": 7,
+          "training_loss": 0.2540975764683032
+        },
+        {
+          "epoch": 8,
+          "training_loss": 0.24497793584094152
+        },
+        {
+          "epoch": 9,
+          "training_loss": 0.23745212852286873
+        },
+        {
+          "epoch": 10,
+          "training_loss": 0.23579856741268626
+        }
+      ],
+      "training_time_seconds_this_notebook": 3.9645584000008967,
+      "original_training_time_seconds": null,
+      "train_scoring_seconds": 0.7877459999999701,
+      "validation_scoring_seconds": 1.5223388000013074,
+      "test_partition_evaluated": false
+    },
+    {
+      "score_summary": [
+        {
+          "dataset_split": "train",
+          "total_observations": 214850,
+          "scored_observations": 209640,
+          "mean_anomaly_score": 0.2504292745740936,
+          "maximum_anomaly_score": 541.8929443359375,
+          "threshold_exceedances": 1048,
+          "exceedance_percentage": 0.49990459835909173
+        },
+        {
+          "dataset_split": "validation",
+          "total_observations": 429182,
+          "scored_observations": 402148,
+          "mean_anomaly_score": 2.4803124913951193,
+          "maximum_anomaly_score": 805.5567626953125,
+          "threshold_exceedances": 36553,
+          "exceedance_percentage": 9.089439708763937
+        }
+      ],
+      "evaluation_summary": [
+        {
+          "dataset_split": "train",
+          "evaluation_region": "unreported",
+          "observations": 214850,
+          "scored_observations": 209640,
+          "threshold_exceedances": 1048,
+          "alert_observations": 302,
+          "alert_episodes_started": 46,
+          "alert_occupancy_pct": 0.14405647777141767,
+          "median_score_to_threshold": 0.005569546899785224,
+          "maximum_anomaly_score": 541.8929443359375
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "unreported",
+          "observations": 414224,
+          "scored_observations": 392007,
+          "threshold_exceedances": 28146,
+          "alert_observations": 23345,
+          "alert_episodes_started": 1064,
+          "alert_occupancy_pct": 5.955250799092873,
+          "median_score_to_threshold": 0.01773960276706028,
+          "maximum_anomaly_score": 805.5567626953125
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "warning_window",
+          "observations": 6301,
+          "scored_observations": 1757,
+          "threshold_exceedances": 23,
+          "alert_observations": 8,
+          "alert_episodes_started": 3,
+          "alert_occupancy_pct": 0.4553215708594195,
+          "median_score_to_threshold": 0.009398731330354841,
+          "maximum_anomaly_score": 473.0310363769531
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "failure",
+          "observations": 8657,
+          "scored_observations": 8384,
+          "threshold_exceedances": 8384,
+          "alert_observations": 8382,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 99.97614503816794,
+          "median_score_to_threshold": 16.193942514800305,
+          "maximum_anomaly_score": 59.313148498535156
+        }
+      ],
+      "failure_event": {
+        "failure_scored_observations": 8384,
+        "warning_scored_observations": 1757,
+        "first_ready_timestamp": "2020-04-18 00:54:03",
+        "first_active_failure_alert": "2020-04-18 00:54:23",
+        "first_warning_alert": "2020-04-17 00:18:55",
+        "failure_detected": true,
+        "failure_evaluable": true,
+        "early_warning_generated": true,
+        "candidate_warning_lead_minutes": 1421.0833333333333,
+        "detection_delay_minutes": 54.38333333333333,
+        "delay_after_first_ready_minutes": 0.3333333333333333
+      },
+      "alert_burden": [
+        {
+          "dataset_split": "train",
+          "unreported_alert_episodes": 46,
+          "monitored_seconds": 2077823.0,
+          "unreported_alerts_per_monitored_day": 1.9127712033219386
+        },
+        {
+          "dataset_split": "validation",
+          "unreported_alert_episodes": 1064,
+          "monitored_seconds": 3885119.0,
+          "unreported_alerts_per_monitored_day": 23.661977921397
+        }
+      ],
+      "state_conditioned_alert_metrics": [
+        {
+          "comp": 0,
+          "observations": 58058,
+          "exceedance_pct": 47.19935237176616,
+          "alert_occupancy_pct": 39.91697957215198
+        },
+        {
+          "comp": 1,
+          "observations": 333949,
+          "exceedance_pct": 0.22248906270119093,
+          "alert_occupancy_pct": 0.05090597666110694
+        }
+      ],
+      "reconstruction_error_contributions": [
+        {
+          "region": "failure",
+          "sensor": "tp2",
+          "observations": 8384,
+          "mean_squared_error": 16.154795579726006,
+          "error_share_pct": 4.458270375260431
+        },
+        {
+          "region": "failure",
+          "sensor": "tp3",
+          "observations": 8384,
+          "mean_squared_error": 0.19496357848904755,
+          "error_share_pct": 0.05380447817757065
+        },
+        {
+          "region": "failure",
+          "sensor": "h1",
+          "observations": 8384,
+          "mean_squared_error": 19.117528397618358,
+          "error_share_pct": 5.275901516839097
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_pressure",
+          "observations": 8384,
+          "mean_squared_error": 316.670279783147,
+          "error_share_pct": 87.39211338919223
+        },
+        {
+          "region": "failure",
+          "sensor": "reservoirs",
+          "observations": 8384,
+          "mean_squared_error": 0.3237778956664079,
+          "error_share_pct": 0.08935361597674836
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_temperature",
+          "observations": 8384,
+          "mean_squared_error": 4.261648464222787,
+          "error_share_pct": 1.1760954203383867
+        },
+        {
+          "region": "failure",
+          "sensor": "motor_current",
+          "observations": 8384,
+          "mean_squared_error": 5.632678343167969,
+          "error_share_pct": 1.55446120421554
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp2",
+          "observations": 1757,
+          "mean_squared_error": 0.29309454455566675,
+          "error_share_pct": 8.819760554053877
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp3",
+          "observations": 1757,
+          "mean_squared_error": 0.0878524459224023,
+          "error_share_pct": 2.6436436689676843
+        },
+        {
+          "region": "warning_window",
+          "sensor": "h1",
+          "observations": 1757,
+          "mean_squared_error": 0.34842138394391575,
+          "error_share_pct": 10.484648163465778
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_pressure",
+          "observations": 1757,
+          "mean_squared_error": 2.095334154440553,
+          "error_share_pct": 63.05250597861844
+        },
+        {
+          "region": "warning_window",
+          "sensor": "reservoirs",
+          "observations": 1757,
+          "mean_squared_error": 0.08918869122181594,
+          "error_share_pct": 2.6838537779622924
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_temperature",
+          "observations": 1757,
+          "mean_squared_error": 0.24951715944498826,
+          "error_share_pct": 7.508435899988269
+        },
+        {
+          "region": "warning_window",
+          "sensor": "motor_current",
+          "observations": 1757,
+          "mean_squared_error": 0.15974923636477562,
+          "error_share_pct": 4.8071519569436365
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp2",
+          "observations": 23345,
+          "mean_squared_error": 7.748300039937694,
+          "error_share_pct": 6.34445544096908
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp3",
+          "observations": 23345,
+          "mean_squared_error": 0.36849533830585923,
+          "error_share_pct": 0.3017309915769795
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "h1",
+          "observations": 23345,
+          "mean_squared_error": 8.207611386256618,
+          "error_share_pct": 6.720548307176075
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_pressure",
+          "observations": 23345,
+          "mean_squared_error": 94.89846392501569,
+          "error_share_pct": 77.70466717671341
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "reservoirs",
+          "observations": 23345,
+          "mean_squared_error": 0.366102295650797,
+          "error_share_pct": 0.2997715227367018
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_temperature",
+          "observations": 23345,
+          "mean_squared_error": 8.822328341109214,
+          "error_share_pct": 7.22389024137689
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "motor_current",
+          "observations": 23345,
+          "mean_squared_error": 1.7158081164564434,
+          "error_share_pct": 1.4049363194508568
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp2",
+          "observations": 368662,
+          "mean_squared_error": 0.3126489522717386,
+          "error_share_pct": 10.60090510522939
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp3",
+          "observations": 368662,
+          "mean_squared_error": 0.17341060562395674,
+          "error_share_pct": 5.879787413655422
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "h1",
+          "observations": 368662,
+          "mean_squared_error": 0.42302369338983875,
+          "error_share_pct": 14.34335217919327
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_pressure",
+          "observations": 368662,
+          "mean_squared_error": 1.31869820704397,
+          "error_share_pct": 44.712750366612724
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "reservoirs",
+          "observations": 368662,
+          "mean_squared_error": 0.16177902288856205,
+          "error_share_pct": 5.485398422726155
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_temperature",
+          "observations": 368662,
+          "mean_squared_error": 0.3872136563412365,
+          "error_share_pct": 13.129150750374674
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "motor_current",
+          "observations": 368662,
+          "mean_squared_error": 0.17249245022960139,
+          "error_share_pct": 5.848655762208352
+        }
+      ],
+      "model_parameters": {
+        "experiment": "A05",
+        "description": "Analog sensors only",
+        "architecture": "GRU_autoencoder",
+        "feature_names": [
+          "tp2",
+          "tp3",
+          "h1",
+          "dv_pressure",
+          "reservoirs",
+          "oil_temperature",
+          "motor_current"
+        ],
+        "input_dim": 7,
+        "hidden_dim": 32,
+        "latent_dim": 8,
+        "sequence_length": 60,
+        "training_stride": 5,
+        "training_windows": 41938,
+        "trainable_parameters": 8463,
+        "epochs": 10,
+        "batch_size": 512,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "seed": 42,
+        "score_definition": "last_timestep_mean_squared_reconstruction_error",
+        "training_loss_definition": "full_window_mean_squared_reconstruction_error",
+        "threshold_percentile": 0.995,
+        "threshold_method": "numpy_inverted_cdf",
+        "threshold": 3.4817659854888916,
+        "recomputed_training_quantile": 3.4817659854888916,
+        "confirmation_readings": 3,
+        "preprocessing": {
+          "mode": "standard",
+          "feature_names": [
+            "tp2",
+            "tp3",
+            "h1",
+            "dv_pressure",
+            "reservoirs",
+            "oil_temperature",
+            "motor_current"
+          ],
+          "mean": [
+            0.5433245277175771,
+            8.959444362174189,
+            8.389796889433125,
+            -0.015534935970877756,
+            8.96153050963375,
+            56.42564717938576,
+            1.2459365344739615
+          ],
+          "scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308
+          ],
+          "variance": [
+            4.874721754679039,
+            0.30547075006629215,
+            4.877784242778258,
+            0.0111996728920808,
+            0.30484660129900565,
+            10.574413971415764,
+            3.8570035072655418
+          ],
+          "unmodified_fitted_scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308
+          ],
+          "fitted_observations": 209640,
+          "fit_population": "model_ready_train_only"
+        },
+        "restored_control": false,
+        "source_gold_version": 0,
+        "checkpoint_sha256": "2098a9ae1afa0dbe1f7cc81d6aadcc3d9014e3cf55e544052d3ab1e244fe927b"
+      },
+      "experiment": "A05",
+      "description": "Analog sensors only",
+      "retrained": true,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_loss": 0.8327709289771406
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.58688950451228
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.35475954725664
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.2979524703608874
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.27809864275857066
+        },
+        {
+          "epoch": 6,
+          "training_loss": 0.2610496795245964
+        },
+        {
+          "epoch": 7,
+          "training_loss": 0.2506281502693756
+        },
+        {
+          "epoch": 8,
+          "training_loss": 0.24507146888484974
+        },
+        {
+          "epoch": 9,
+          "training_loss": 0.23813620757801382
+        },
+        {
+          "epoch": 10,
+          "training_loss": 0.2301400572429644
+        }
+      ],
+      "training_time_seconds_this_notebook": 3.705656199999794,
+      "original_training_time_seconds": null,
+      "train_scoring_seconds": 0.7431381000005786,
+      "validation_scoring_seconds": 1.5112850999994407,
+      "test_partition_evaluated": false
+    },
+    {
+      "score_summary": [
+        {
+          "dataset_split": "train",
+          "total_observations": 214850,
+          "scored_observations": 209640,
+          "mean_anomaly_score": 0.11831586901631727,
+          "maximum_anomaly_score": 249.52554321289062,
+          "threshold_exceedances": 1048,
+          "exceedance_percentage": 0.49990459835909173
+        },
+        {
+          "dataset_split": "validation",
+          "total_observations": 429182,
+          "scored_observations": 402148,
+          "mean_anomaly_score": 1.1842078644785292,
+          "maximum_anomaly_score": 378.8428955078125,
+          "threshold_exceedances": 34947,
+          "exceedance_percentage": 8.69008424759044
+        }
+      ],
+      "evaluation_summary": [
+        {
+          "dataset_split": "train",
+          "evaluation_region": "unreported",
+          "observations": 214850,
+          "scored_observations": 209640,
+          "threshold_exceedances": 1048,
+          "alert_observations": 165,
+          "alert_episodes_started": 44,
+          "alert_occupancy_pct": 0.07870635374928449,
+          "median_score_to_threshold": 0.005659309193171838,
+          "maximum_anomaly_score": 249.52554321289062
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "unreported",
+          "observations": 414224,
+          "scored_observations": 392007,
+          "threshold_exceedances": 26547,
+          "alert_observations": 22027,
+          "alert_episodes_started": 692,
+          "alert_occupancy_pct": 5.619032313198489,
+          "median_score_to_threshold": 0.026030968825869995,
+          "maximum_anomaly_score": 378.8428955078125
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "warning_window",
+          "observations": 6301,
+          "scored_observations": 1757,
+          "threshold_exceedances": 16,
+          "alert_observations": 2,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 0.11383039271485487,
+          "median_score_to_threshold": 0.009134964827607357,
+          "maximum_anomaly_score": 222.6078338623047
+        },
+        {
+          "dataset_split": "validation",
+          "evaluation_region": "failure",
+          "observations": 8657,
+          "scored_observations": 8384,
+          "threshold_exceedances": 8384,
+          "alert_observations": 8382,
+          "alert_episodes_started": 1,
+          "alert_occupancy_pct": 99.97614503816794,
+          "median_score_to_threshold": 14.608968950357905,
+          "maximum_anomaly_score": 28.310335159301758
+        }
+      ],
+      "failure_event": {
+        "failure_scored_observations": 8384,
+        "warning_scored_observations": 1757,
+        "first_ready_timestamp": "2020-04-18 00:54:03",
+        "first_active_failure_alert": "2020-04-18 00:54:23",
+        "first_warning_alert": "2020-04-17 08:19:14",
+        "failure_detected": true,
+        "failure_evaluable": true,
+        "early_warning_generated": true,
+        "candidate_warning_lead_minutes": 940.7666666666667,
+        "detection_delay_minutes": 54.38333333333333,
+        "delay_after_first_ready_minutes": 0.3333333333333333
+      },
+      "alert_burden": [
+        {
+          "dataset_split": "train",
+          "unreported_alert_episodes": 44,
+          "monitored_seconds": 2077823.0,
+          "unreported_alerts_per_monitored_day": 1.8296072379601152
+        },
+        {
+          "dataset_split": "validation",
+          "unreported_alert_episodes": 692,
+          "monitored_seconds": 3885119.0,
+          "unreported_alerts_per_monitored_day": 15.389181129329629
+        }
+      ],
+      "state_conditioned_alert_metrics": [
+        {
+          "comp": 0,
+          "observations": 58058,
+          "exceedance_pct": 43.01388266905508,
+          "alert_occupancy_pct": 37.6743945709463
+        },
+        {
+          "comp": 1,
+          "observations": 333949,
+          "exceedance_pct": 0.471329454497543,
+          "alert_occupancy_pct": 0.04611482591653217
+        }
+      ],
+      "reconstruction_error_contributions": [
+        {
+          "region": "failure",
+          "sensor": "tp2",
+          "observations": 8384,
+          "mean_squared_error": 8.314249053756889,
+          "error_share_pct": 2.2589135903029187
+        },
+        {
+          "region": "failure",
+          "sensor": "tp3",
+          "observations": 8384,
+          "mean_squared_error": 0.5974838914503564,
+          "error_share_pct": 0.1623314954432863
+        },
+        {
+          "region": "failure",
+          "sensor": "h1",
+          "observations": 8384,
+          "mean_squared_error": 7.294628232966341,
+          "error_share_pct": 1.9818909374875275
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_pressure",
+          "observations": 8384,
+          "mean_squared_error": 324.701721400705,
+          "error_share_pct": 88.2188068368455
+        },
+        {
+          "region": "failure",
+          "sensor": "reservoirs",
+          "observations": 8384,
+          "mean_squared_error": 0.5304861441254702,
+          "error_share_pct": 0.1441287544653166
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_temperature",
+          "observations": 8384,
+          "mean_squared_error": 17.469267826953917,
+          "error_share_pct": 4.746257449326295
+        },
+        {
+          "region": "failure",
+          "sensor": "motor_current",
+          "observations": 8384,
+          "mean_squared_error": 6.786706379996897,
+          "error_share_pct": 1.8438927167142307
+        },
+        {
+          "region": "failure",
+          "sensor": "comp",
+          "observations": 8384,
+          "mean_squared_error": 0.5607538102472931,
+          "error_share_pct": 0.15235223224512184
+        },
+        {
+          "region": "failure",
+          "sensor": "dv_eletric",
+          "observations": 8384,
+          "mean_squared_error": 0.6915889130458716,
+          "error_share_pct": 0.18789906153655894
+        },
+        {
+          "region": "failure",
+          "sensor": "towers",
+          "observations": 8384,
+          "mean_squared_error": 0.33444091305536583,
+          "error_share_pct": 0.09086486569857002
+        },
+        {
+          "region": "failure",
+          "sensor": "mpg",
+          "observations": 8384,
+          "mean_squared_error": 0.7584576884089997,
+          "error_share_pct": 0.20606676188544723
+        },
+        {
+          "region": "failure",
+          "sensor": "lps",
+          "observations": 8384,
+          "mean_squared_error": 0.0017572020445707924,
+          "error_share_pct": 0.00047741744969684703
+        },
+        {
+          "region": "failure",
+          "sensor": "pressure_switch",
+          "observations": 8384,
+          "mean_squared_error": 0.009358357081955095,
+          "error_share_pct": 0.002542589217457192
+        },
+        {
+          "region": "failure",
+          "sensor": "oil_level",
+          "observations": 8384,
+          "mean_squared_error": 0.0011559678568473202,
+          "error_share_pct": 0.0003140670293736072
+        },
+        {
+          "region": "failure",
+          "sensor": "caudal_impulses",
+          "observations": 8384,
+          "mean_squared_error": 0.012003394731325773,
+          "error_share_pct": 0.003261224352680436
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp2",
+          "observations": 1757,
+          "mean_squared_error": 0.24320517962930505,
+          "error_share_pct": 7.013725088649772
+        },
+        {
+          "region": "warning_window",
+          "sensor": "tp3",
+          "observations": 1757,
+          "mean_squared_error": 0.11380845915600976,
+          "error_share_pct": 3.2820898243192542
+        },
+        {
+          "region": "warning_window",
+          "sensor": "h1",
+          "observations": 1757,
+          "mean_squared_error": 0.2981125573243202,
+          "error_share_pct": 8.597183356596519
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_pressure",
+          "observations": 1757,
+          "mean_squared_error": 2.097745340088203,
+          "error_share_pct": 60.49628196159491
+        },
+        {
+          "region": "warning_window",
+          "sensor": "reservoirs",
+          "observations": 1757,
+          "mean_squared_error": 0.10642279033431849,
+          "error_share_pct": 3.069096619198747
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_temperature",
+          "observations": 1757,
+          "mean_squared_error": 0.35908728963956366,
+          "error_share_pct": 10.35561634089796
+        },
+        {
+          "region": "warning_window",
+          "sensor": "motor_current",
+          "observations": 1757,
+          "mean_squared_error": 0.15133847929924935,
+          "error_share_pct": 4.364407414172318
+        },
+        {
+          "region": "warning_window",
+          "sensor": "comp",
+          "observations": 1757,
+          "mean_squared_error": 0.020373632932687052,
+          "error_share_pct": 0.5875494126594262
+        },
+        {
+          "region": "warning_window",
+          "sensor": "dv_eletric",
+          "observations": 1757,
+          "mean_squared_error": 0.01657695512007303,
+          "error_share_pct": 0.4780580997341062
+        },
+        {
+          "region": "warning_window",
+          "sensor": "towers",
+          "observations": 1757,
+          "mean_squared_error": 0.02833030472464523,
+          "error_share_pct": 0.8170096102360926
+        },
+        {
+          "region": "warning_window",
+          "sensor": "mpg",
+          "observations": 1757,
+          "mean_squared_error": 0.020216981046572893,
+          "error_share_pct": 0.5830317734154847
+        },
+        {
+          "region": "warning_window",
+          "sensor": "lps",
+          "observations": 1757,
+          "mean_squared_error": 0.00041454608901263847,
+          "error_share_pct": 0.01195497690197731
+        },
+        {
+          "region": "warning_window",
+          "sensor": "pressure_switch",
+          "observations": 1757,
+          "mean_squared_error": 0.004616871142242263,
+          "error_share_pct": 0.13314463536822585
+        },
+        {
+          "region": "warning_window",
+          "sensor": "oil_level",
+          "observations": 1757,
+          "mean_squared_error": 0.0035361103507855853,
+          "error_share_pct": 0.10197688191238906
+        },
+        {
+          "region": "warning_window",
+          "sensor": "caudal_impulses",
+          "observations": 1757,
+          "mean_squared_error": 0.0037752722623822415,
+          "error_share_pct": 0.10887400434280618
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp2",
+          "observations": 22027,
+          "mean_squared_error": 4.680662168385807,
+          "error_share_pct": 3.7618512427194024
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "tp3",
+          "observations": 22027,
+          "mean_squared_error": 2.3135876263726636,
+          "error_share_pct": 1.8594318868374382
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "h1",
+          "observations": 22027,
+          "mean_squared_error": 6.791790563371726,
+          "error_share_pct": 5.458566513019891
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_pressure",
+          "observations": 22027,
+          "mean_squared_error": 93.26456068791192,
+          "error_share_pct": 74.95678835682672
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "reservoirs",
+          "observations": 22027,
+          "mean_squared_error": 2.5285117193514686,
+          "error_share_pct": 2.0321665207795165
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_temperature",
+          "observations": 22027,
+          "mean_squared_error": 12.551523036854043,
+          "error_share_pct": 10.087667264927608
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "motor_current",
+          "observations": 22027,
+          "mean_squared_error": 0.6795305967494681,
+          "error_share_pct": 0.5461391845610207
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "comp",
+          "observations": 22027,
+          "mean_squared_error": 0.40138252877169484,
+          "error_share_pct": 0.32259140060654734
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "dv_eletric",
+          "observations": 22027,
+          "mean_squared_error": 0.340812062345112,
+          "error_share_pct": 0.27391087716737883
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "towers",
+          "observations": 22027,
+          "mean_squared_error": 0.3623020085990828,
+          "error_share_pct": 0.29118236101158734
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "mpg",
+          "observations": 22027,
+          "mean_squared_error": 0.37228946007358715,
+          "error_share_pct": 0.29920928228668564
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "lps",
+          "observations": 22027,
+          "mean_squared_error": 0.011312382614455352,
+          "error_share_pct": 0.009091769297885922
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "pressure_switch",
+          "observations": 22027,
+          "mean_squared_error": 0.011904869054684969,
+          "error_share_pct": 0.009567951036983923
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "oil_level",
+          "observations": 22027,
+          "mean_squared_error": 0.002906373996202948,
+          "error_share_pct": 0.002335854679551448
+        },
+        {
+          "region": "unreported_active",
+          "sensor": "caudal_impulses",
+          "observations": 22027,
+          "mean_squared_error": 0.11135929014321755,
+          "error_share_pct": 0.08949953424177223
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp2",
+          "observations": 369980,
+          "mean_squared_error": 0.2650388170998899,
+          "error_share_pct": 7.481065085332543
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "tp3",
+          "observations": 369980,
+          "mean_squared_error": 0.19248922011280076,
+          "error_share_pct": 5.4332584171851215
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "h1",
+          "observations": 369980,
+          "mean_squared_error": 0.35641871232933686,
+          "error_share_pct": 10.060381395232591
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_pressure",
+          "observations": 369980,
+          "mean_squared_error": 1.5456389450932073,
+          "error_share_pct": 43.627668102325764
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "reservoirs",
+          "observations": 369980,
+          "mean_squared_error": 0.18653088145215624,
+          "error_share_pct": 5.26507656439661
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_temperature",
+          "observations": 369980,
+          "mean_squared_error": 0.5010362570587096,
+          "error_share_pct": 14.142399555590119
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "motor_current",
+          "observations": 369980,
+          "mean_squared_error": 0.19529179095296467,
+          "error_share_pct": 5.512364621668442
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "comp",
+          "observations": 369980,
+          "mean_squared_error": 0.021660993267349465,
+          "error_share_pct": 0.6114096879058954
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "dv_eletric",
+          "observations": 369980,
+          "mean_squared_error": 0.021105753902684356,
+          "error_share_pct": 0.5957373351899804
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "towers",
+          "observations": 369980,
+          "mean_squared_error": 0.03135839228165878,
+          "error_share_pct": 0.8851313788578499
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "mpg",
+          "observations": 369980,
+          "mean_squared_error": 0.0213216422016037,
+          "error_share_pct": 0.6018310630184164
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "lps",
+          "observations": 369980,
+          "mean_squared_error": 0.0007605566395829253,
+          "error_share_pct": 0.02146769965267866
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "pressure_switch",
+          "observations": 369980,
+          "mean_squared_error": 0.002596525741328209,
+          "error_share_pct": 0.07329031377051726
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "oil_level",
+          "observations": 369980,
+          "mean_squared_error": 0.0022835200326378102,
+          "error_share_pct": 0.06445532082715913
+        },
+        {
+          "region": "unreported_inactive",
+          "sensor": "caudal_impulses",
+          "observations": 369980,
+          "mean_squared_error": 0.19926322321802492,
+          "error_share_pct": 5.624463459046319
+        }
+      ],
+      "model_parameters": {
+        "experiment": "A06",
+        "description": "Bounded digital preprocessing",
+        "architecture": "GRU_autoencoder",
+        "feature_names": [
+          "tp2",
+          "tp3",
+          "h1",
+          "dv_pressure",
+          "reservoirs",
+          "oil_temperature",
+          "motor_current",
+          "comp",
+          "dv_eletric",
+          "towers",
+          "mpg",
+          "lps",
+          "pressure_switch",
+          "oil_level",
+          "caudal_impulses"
+        ],
+        "input_dim": 15,
+        "hidden_dim": 32,
+        "latent_dim": 8,
+        "sequence_length": 60,
+        "training_stride": 5,
+        "training_windows": 41938,
+        "trainable_parameters": 9495,
+        "epochs": 10,
+        "batch_size": 512,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "seed": 42,
+        "score_definition": "last_timestep_mean_squared_reconstruction_error",
+        "training_loss_definition": "full_window_mean_squared_reconstruction_error",
+        "threshold_percentile": 0.995,
+        "threshold_method": "numpy_inverted_cdf",
+        "threshold": 1.8309260606765747,
+        "recomputed_training_quantile": 1.8309260606765747,
+        "confirmation_readings": 3,
+        "preprocessing": {
+          "mode": "centered_binary",
+          "feature_names": [
+            "tp2",
+            "tp3",
+            "h1",
+            "dv_pressure",
+            "reservoirs",
+            "oil_temperature",
+            "motor_current",
+            "comp",
+            "dv_eletric",
+            "towers",
+            "mpg",
+            "lps",
+            "pressure_switch",
+            "oil_level",
+            "caudal_impulses"
+          ],
+          "mean": [
+            0.5433245277175771,
+            8.959444362174189,
+            8.389796889433125,
+            -0.015534935970877756,
+            8.96153050963375,
+            56.42564717938576,
+            1.2459365344739615,
+            0.9387330662087388,
+            0.06127647395535203,
+            0.9694762449914138,
+            0.9387330662087388,
+            0.0,
+            0.9992272467086434,
+            1.0,
+            1.0
+          ],
+          "scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "variance": [
+            4.874721754679039,
+            0.30547075006629215,
+            4.877784242778258,
+            0.0111996728920808,
+            0.30484660129900565,
+            10.574413971415764,
+            3.8570035072655418,
+            0.05751329661524545,
+            0.05752166769503766,
+            0.0295920553888482,
+            0.05751329661524545,
+            0.0,
+            0.0007721561437055808,
+            0.0,
+            0.0
+          ],
+          "unmodified_fitted_scale": [
+            2.2078772055254885,
+            0.552694083617956,
+            2.208570633413896,
+            0.10582850699164568,
+            0.5521291527342183,
+            3.251832402110503,
+            1.9639255350612308,
+            0.2398192999223487,
+            0.23983675217747102,
+            0.17202341523422968,
+            0.2398192999223487,
+            1.0,
+            0.027787697704300385,
+            1.0,
+            1.0
+          ],
+          "fitted_observations": 209640,
+          "fit_population": "model_ready_train_only"
+        },
+        "restored_control": false,
+        "source_gold_version": 0,
+        "checkpoint_sha256": "cac12e65199ac89e414b65c226f352f063b71a8045c32716cefa22b76e63ed14"
+      },
+      "experiment": "A06",
+      "description": "Bounded digital preprocessing",
+      "retrained": true,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_loss": 0.40822774789507194
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.2761639751608697
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.1729864011136206
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.14164962773429596
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.1316760308517169
+        },
+        {
+          "epoch": 6,
+          "training_loss": 0.12456602143100917
+        },
+        {
+          "epoch": 7,
+          "training_loss": 0.11990053718227862
+        },
+        {
+          "epoch": 8,
+          "training_loss": 0.11551685129145342
+        },
+        {
+          "epoch": 9,
+          "training_loss": 0.11316773913791123
+        },
+        {
+          "epoch": 10,
+          "training_loss": 0.10863598982377014
+        }
+      ],
+      "training_time_seconds_this_notebook": 3.855530299999373,
+      "original_training_time_seconds": null,
+      "train_scoring_seconds": 0.7620409000010113,
+      "validation_scoring_seconds": 1.4815689000006387,
+      "test_partition_evaluated": false
+    }
+  ],
+  "comparison": [
+    {
+      "experiment": "A01",
+      "description": "Original GRU control",
+      "features": 15,
+      "preprocessing": "standard",
+      "trainable_parameters": 9495,
+      "threshold": 7.054512023926,
+      "failure_detected": true,
+      "failure_evaluable": true,
+      "failure_scored_observations": 8384,
+      "failure_alert_occupancy_pct": 99.976145038168,
+      "warning_scored_observations": 1757,
+      "warning_alert_starts": 1,
+      "candidate_warning_lead_minutes": 872.566666666667,
+      "detection_delay_minutes": 54.383333333333,
+      "unreported_alerts_per_day": 22.994816889779,
+      "unreported_alert_occupancy_pct": 3.674679278686,
+      "training_seconds": null,
+      "validation_scoring_seconds": 1.735137399999,
+      "alert_burden_reduction_vs_A01_pct": 0.0,
+      "alert_occupancy_reduction_vs_A01_pct": 0.0,
+      "candidate_lead_change_vs_A01_minutes": 0.0,
+      "detection_delay_change_vs_A01_minutes": 0.0,
+      "pareto_alert_burden_occupancy": true
+    },
+    {
+      "experiment": "A02",
+      "description": "Remove constant sensors",
+      "features": 12,
+      "preprocessing": "standard",
+      "trainable_parameters": 9108,
+      "threshold": 5.871091842651,
+      "failure_detected": true,
+      "failure_evaluable": true,
+      "failure_scored_observations": 8384,
+      "failure_alert_occupancy_pct": 99.976145038168,
+      "warning_scored_observations": 1757,
+      "warning_alert_starts": 1,
+      "candidate_warning_lead_minutes": 872.566666666667,
+      "detection_delay_minutes": 54.383333333333,
+      "unreported_alerts_per_day": 37.049675955872,
+      "unreported_alert_occupancy_pct": 4.826699523223,
+      "training_seconds": 4.294335799999,
+      "validation_scoring_seconds": 1.5165165,
+      "alert_burden_reduction_vs_A01_pct": -61.121856866538,
+      "alert_occupancy_reduction_vs_A01_pct": -31.350225616106,
+      "candidate_lead_change_vs_A01_minutes": 0.0,
+      "detection_delay_change_vs_A01_minutes": 0.0,
+      "pareto_alert_burden_occupancy": false
+    },
+    {
+      "experiment": "A03",
+      "description": "Remove pressure_switch",
+      "features": 14,
+      "preprocessing": "standard",
+      "trainable_parameters": 9366,
+      "threshold": 4.586484909058,
+      "failure_detected": true,
+      "failure_evaluable": true,
+      "failure_scored_observations": 8384,
+      "failure_alert_occupancy_pct": 99.976145038168,
+      "warning_scored_observations": 1757,
+      "warning_alert_starts": 3,
+      "candidate_warning_lead_minutes": 1422.416666666667,
+      "detection_delay_minutes": 54.383333333333,
+      "unreported_alerts_per_day": 23.239442601372,
+      "unreported_alert_occupancy_pct": 6.487894348825,
+      "training_seconds": 4.119214300001,
+      "validation_scoring_seconds": 1.5307453,
+      "alert_burden_reduction_vs_A01_pct": -1.063829787234,
+      "alert_occupancy_reduction_vs_A01_pct": -76.556751128081,
+      "candidate_lead_change_vs_A01_minutes": 549.85,
+      "detection_delay_change_vs_A01_minutes": 0.0,
+      "pareto_alert_burden_occupancy": false
+    },
+    {
+      "experiment": "A04",
+      "description": "Remove constant and near-constant sensors",
+      "features": 11,
+      "preprocessing": "standard",
+      "trainable_parameters": 8979,
+      "threshold": 5.799966335297,
+      "failure_detected": true,
+      "failure_evaluable": true,
+      "failure_scored_observations": 8384,
+      "failure_alert_occupancy_pct": 99.976145038168,
+      "warning_scored_observations": 1757,
+      "warning_alert_starts": 1,
+      "candidate_warning_lead_minutes": 872.566666666667,
+      "detection_delay_minutes": 54.383333333333,
+      "unreported_alerts_per_day": 36.938482450602,
+      "unreported_alert_occupancy_pct": 4.802975457071,
+      "training_seconds": 3.964558400001,
+      "validation_scoring_seconds": 1.522338800001,
+      "alert_burden_reduction_vs_A01_pct": -60.63829787234,
+      "alert_occupancy_reduction_vs_A01_pct": -30.704616452621,
+      "candidate_lead_change_vs_A01_minutes": 0.0,
+      "detection_delay_change_vs_A01_minutes": 0.0,
+      "pareto_alert_burden_occupancy": false
+    },
+    {
+      "experiment": "A05",
+      "description": "Analog sensors only",
+      "features": 7,
+      "preprocessing": "standard",
+      "trainable_parameters": 8463,
+      "threshold": 3.481765985489,
+      "failure_detected": true,
+      "failure_evaluable": true,
+      "failure_scored_observations": 8384,
+      "failure_alert_occupancy_pct": 99.976145038168,
+      "warning_scored_observations": 1757,
+      "warning_alert_starts": 3,
+      "candidate_warning_lead_minutes": 1421.083333333333,
+      "detection_delay_minutes": 54.383333333333,
+      "unreported_alerts_per_day": 23.661977921397,
+      "unreported_alert_occupancy_pct": 5.955250799093,
+      "training_seconds": 3.7056562,
+      "validation_scoring_seconds": 1.511285099999,
+      "alert_burden_reduction_vs_A01_pct": -2.901353965184,
+      "alert_occupancy_reduction_vs_A01_pct": -62.061784102742,
+      "candidate_lead_change_vs_A01_minutes": 548.516666666667,
+      "detection_delay_change_vs_A01_minutes": 0.0,
+      "pareto_alert_burden_occupancy": false
+    },
+    {
+      "experiment": "A06",
+      "description": "Bounded digital preprocessing",
+      "features": 15,
+      "preprocessing": "centered_binary",
+      "trainable_parameters": 9495,
+      "threshold": 1.830926060677,
+      "failure_detected": true,
+      "failure_evaluable": true,
+      "failure_scored_observations": 8384,
+      "failure_alert_occupancy_pct": 99.976145038168,
+      "warning_scored_observations": 1757,
+      "warning_alert_starts": 1,
+      "candidate_warning_lead_minutes": 940.766666666667,
+      "detection_delay_minutes": 54.383333333333,
+      "unreported_alerts_per_day": 15.38918112933,
+      "unreported_alert_occupancy_pct": 5.619032313198,
+      "training_seconds": 3.855530299999,
+      "validation_scoring_seconds": 1.481568900001,
+      "alert_burden_reduction_vs_A01_pct": 33.075435203095,
+      "alert_occupancy_reduction_vs_A01_pct": -52.912183269698,
+      "candidate_lead_change_vs_A01_minutes": 68.2,
+      "detection_delay_change_vs_A01_minutes": 0.0,
+      "pareto_alert_burden_occupancy": true
+    }
+  ],
+  "state_comparison": [
+    {
+      "experiment": "A01",
+      "comp": 0,
+      "observations": 58058,
+      "exceedance_pct": 31.292845085949,
+      "alert_occupancy_pct": 24.787281683833
+    },
+    {
+      "experiment": "A01",
+      "comp": 1,
+      "observations": 333949,
+      "exceedance_pct": 0.394671042584,
+      "alert_occupancy_pct": 0.004192256902
+    },
+    {
+      "experiment": "A02",
+      "comp": 0,
+      "observations": 58058,
+      "exceedance_pct": 43.568500465052,
+      "alert_occupancy_pct": 32.386578938303
+    },
+    {
+      "experiment": "A02",
+      "comp": 1,
+      "observations": 333949,
+      "exceedance_pct": 0.163498019159,
+      "alert_occupancy_pct": 0.035334736741
+    },
+    {
+      "experiment": "A03",
+      "comp": 0,
+      "observations": 58058,
+      "exceedance_pct": 52.878156326432,
+      "alert_occupancy_pct": 43.473767611699
+    },
+    {
+      "experiment": "A03",
+      "comp": 1,
+      "observations": 333949,
+      "exceedance_pct": 0.158407421493,
+      "alert_occupancy_pct": 0.057793255856
+    },
+    {
+      "experiment": "A04",
+      "comp": 0,
+      "observations": 58058,
+      "exceedance_pct": 42.054497226911,
+      "alert_occupancy_pct": 32.229839126391
+    },
+    {
+      "experiment": "A04",
+      "comp": 1,
+      "observations": 333949,
+      "exceedance_pct": 0.189250454411,
+      "alert_occupancy_pct": 0.034735842898
+    },
+    {
+      "experiment": "A05",
+      "comp": 0,
+      "observations": 58058,
+      "exceedance_pct": 47.199352371766,
+      "alert_occupancy_pct": 39.916979572152
+    },
+    {
+      "experiment": "A05",
+      "comp": 1,
+      "observations": 333949,
+      "exceedance_pct": 0.222489062701,
+      "alert_occupancy_pct": 0.050905976661
+    },
+    {
+      "experiment": "A06",
+      "comp": 0,
+      "observations": 58058,
+      "exceedance_pct": 43.013882669055,
+      "alert_occupancy_pct": 37.674394570946
+    },
+    {
+      "experiment": "A06",
+      "comp": 1,
+      "observations": 333949,
+      "exceedance_pct": 0.471329454498,
+      "alert_occupancy_pct": 0.046114825917
+    }
+  ],
+  "test_partition_evaluated": false,
+  "production_model_selected": false,
+  "limitations": [
+    "Only F001 is documented in the validation partition.",
+    "Unreported periods are not verified healthy.",
+    "Candidate warning alerts are not independently confirmed precursors.",
+    "A single fixed seed is exploratory; retrained candidates may vary across seeds.",
+    "Feature removal changes input dimensionality and parameter count; preprocessing changes objective weighting.",
+    "All variants retain the original readiness gate and alert policy.",
+    "No raw MSE or threshold ranking across feature configurations."
+  ],
+  "mlflow_tracking": {
+    "enabled": true,
+    "completed_runs": [
+      {
+        "experiment": "A01",
+        "run_id": "3c35541bbbea4cdaa46577d791c003ce"
+      },
+      {
+        "experiment": "A02",
+        "run_id": "a8c0ce8defe74066a60ebf3dcd600a67"
+      },
+      {
+        "experiment": "A03",
+        "run_id": "e80590af01a546b9acb9f7e0fd3c2af0"
+      },
+      {
+        "experiment": "A04",
+        "run_id": "abfd2b5a1534451a9fca126818e3f921"
+      },
+      {
+        "experiment": "A05",
+        "run_id": "61f8a642719c466ea3aa70cb2967d995"
+      },
+      {
+        "experiment": "A06",
+        "run_id": "1ce094824ef945bdb1bcf6bd461adffe"
+      },
+      {
+        "experiment": "comparison",
+        "run_id": "8cbabc5b1ce847e2b6583eb5275841dc"
+      }
+    ],
+    "all_runs_logged": true
+  }
+}

@@ -236,5 +236,22 @@ Phase 7.1 - Model Error Analysis
 - MLflow diagnostic experiment tracking
 - Held-out test partition preservation
 
+Phase 7.2 - Feature Ablation Experiments
+- Controlled siz-configuration GRU ablation study
+- Original GRU checkpoint reproduction
+- Constant and near-constant sensor removal experiments
+- Analog-only sensor configuration
+- Bounded digital sensor preprocessing
+- Training-only preprocessing and threshold calibration
+- Consistent temporal sequence construction and model hyperparameters
+- Sensor-level reconstruction error attribution
+- Operating-state-specific alert analysis
+- Alert burden and occupancy comparison
+- Exploratory Pareto performance analysis
+- Failure detection preservation across all configurations
+- Model checkpoint serialization and validation
+- Six-configuration developement score cache generation
+- MLflow experiment tracking
+- Held-out test partition preservation
 
 ## Next Milestone - Feature Ablation Experiments
