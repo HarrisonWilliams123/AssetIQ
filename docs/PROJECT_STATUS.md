@@ -237,6 +237,7 @@ Phase 7.1 - Model Error Analysis
 - Held-out test partition preservation
 
 Phase 7.2 - Feature Ablation Experiments
+
 - Controlled siz-configuration GRU ablation study
 - Original GRU checkpoint reproduction
 - Constant and near-constant sensor removal experiments
@@ -254,4 +255,25 @@ Phase 7.2 - Feature Ablation Experiments
 - MLflow experiment tracking
 - Held-out test partition preservation
 
-## Next Milestone - Feature Ablation Experiments
+
+Phase 7.3 - Alert Policy Optimization
+
+- Development anomaly score cache reuse
+- Original alert policy reproduction across six GRU configurations
+- Causal alert state-machine implementation
+- Temporal segment and missing-observation boundary handling
+- Training-derived anomaly threshold sensitivity analysis
+- Consecutive-reading confirmation optimization
+- Alert hysteresis implementation
+- Recovery persistence optimization
+- Notification cooldown implementation
+- Alert episode and notification burden separation
+- 84 model-policy configuration evaluations
+- Failure detection and candidate warning evaluation
+- Operational alert burden and occupancy analysis
+- Exploratory Pareto frontier analysis
+- Two Pareto-optimal model-policy candidates identified
+- MLflow policy optimization tracking
+- Held-out test partition preservation
+
+## Next Milestone - Inference Readiness Optimization
