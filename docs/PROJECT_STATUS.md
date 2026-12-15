@@ -219,4 +219,22 @@ Phase 6.3 GRU Autoencoder
 - Seven-model performance comparison
 - Held-out test partition preservation
 
-## Next Milestone - Model Diagnostics and Optimization
+Phase 7.1 - Model Error Analysis
+
+- Seven-model performance comparison
+- Saved LSTM and GRU checkpoint restoration
+- Original model score and threshold reproduction
+- Sensor-level reconstruction error decomposition
+- Constant and near-constant feature analysis
+- Training and validation distribution drift analysis
+- Operating-state-specific performance diagnostics
+- Anomaly score distribution analysis
+- Alert episode duration and fragmentation analysis
+- Recurrent model agreement and disagreement analysis
+- Inference readiness and coverage diagnostics
+- Versioned development score cache generation
+- MLflow diagnostic experiment tracking
+- Held-out test partition preservation
+
+
+## Next Milestone - Feature Ablation Experiments
