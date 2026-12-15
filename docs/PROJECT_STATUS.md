@@ -276,4 +276,21 @@ Phase 7.3 - Alert Policy Optimization
 - MLflow policy optimization tracking
 - Held-out test partition preservation
 
-## Next Milestone - Inference Readiness Optimization
+Phase 7.4 - Inference Readiness Optimization
+
+- Versioned model checkpoint and preprocessing restoration
+- Original anomaly score reproduction
+- Shortlisted alert policy reproduction
+- Sequence-only inference eligibility implementation
+- Removal of unnecessary rolling-feature readiness restrictions
+- Causal temporal sequence boundary validation
+- Additional inference scoring for 24,261 observations per model
+- Fixed-threshold and training-recalibrated threshold comparison
+- 24 matched model-policy-readiness evaluations
+- Inference readiness delay reduced from 54.05 minutes to one second
+- Operational alert burden and detection latency comparison
+- Expanded development score cache generation
+- MLflow inference readiness tracking
+- Held-out test partition preservation
+
+## Next Milestone - Final Candidate Selection and Held-Out Evaluation
