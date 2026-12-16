@@ -1,0 +1,7 @@
+# CPU-only synthetic tests, direct pins from the CT01 qualified environment.
+# The actual CUDA runtime remains in docker/requirements.cuda.txt + its CUDA wheel.
+numpy==2.5.5
+fastapi==0.163.2
+pydantic==2.14.4
+httpx==0.29.0
+pytest==9.2.0
