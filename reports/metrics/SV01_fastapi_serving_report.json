@@ -1,0 +1,191 @@
+{
+  "project": "AssetIQ",
+  "phase": "experimental_fastapi_streaming",
+  "report_id": "SV01",
+  "candidate": "C01",
+  "policy": "P03",
+  "readiness_mode": "R01",
+  "registry_uri": "models:/AssetIQ_C01_CUDA_Experimental/1",
+  "production_approved": false,
+  "production_model_selected": false,
+  "deployment_status": "experimental_offline_only",
+  "inference_device": "cuda",
+  "cpu_fallback": false,
+  "source_packaging_report_sha256": "b1de664e0bc9f373e99f7e627eb172f11a115f0bd7a52c247d41ca70fc369168",
+  "source_bundle_manifest_sha256": "b7812b6ffd5a741f58f479810048e3e5fd6a78eb5d516fa381fe65982d239287",
+  "source_readiness_report_sha256": "1d00b04d6494ffc321d243e45c8363645f97a65d75e743028938ffc009adbeb3",
+  "service_source_sha256": {
+    "src/assetiq/streaming.py": "e6ee2a84d24811ba9f277ddc58d6871785d563a029db9596b7f3ca248db46726",
+    "src/assetiq/api.py": "9abf359cac073cb68c1d43979c65067cfc93ec6b643b51b5cfd488a9c640d13b",
+    "tests/test_serving_api.py": "13429b37bf78e59c9a04c243d214945a88d90f60b7d076bedefacf73714f7f7b"
+  },
+  "runtime_versions": {
+    "fastapi": "0.163.2",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "uvicorn": "0.57.0",
+    "mlflow": "3.12.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "synthetic_api_tests_passed": 9,
+  "policy_cache_parity": {
+    "development_observations": 644032,
+    "passed": true,
+    "region_summary": [
+      {
+        "dataset_split": "train",
+        "region": "unreported",
+        "observations": 214850,
+        "scored_observations": 212871,
+        "threshold_exceedances": 210,
+        "active_alert_observations": 0,
+        "alert_episodes_started": 0,
+        "notifications_delivered": 0
+      },
+      {
+        "dataset_split": "validation",
+        "region": "unreported",
+        "observations": 414224,
+        "scored_observations": 408368,
+        "threshold_exceedances": 9038,
+        "active_alert_observations": 5806,
+        "alert_episodes_started": 288,
+        "notifications_delivered": 288
+      },
+      {
+        "dataset_split": "validation",
+        "region": "warning_window",
+        "observations": 6301,
+        "scored_observations": 6212,
+        "threshold_exceedances": 892,
+        "active_alert_observations": 9,
+        "alert_episodes_started": 9,
+        "notifications_delivered": 9
+      },
+      {
+        "dataset_split": "validation",
+        "region": "failure",
+        "observations": 8657,
+        "scored_observations": 8598,
+        "threshold_exceedances": 8472,
+        "active_alert_observations": 8340,
+        "alert_episodes_started": 56,
+        "notifications_delivered": 56
+      }
+    ]
+  },
+  "gpu_http_replay": {
+    "segments": {
+      "train": 2,
+      "validation": 4
+    },
+    "batch_audit": {
+      "observations": 30658,
+      "expected_scored": 30333,
+      "actual_scored": 30333,
+      "maximum_absolute_score_difference": 0.01595139503479004,
+      "mismatch_counts": {
+        "scored_coverage": 0,
+        "ready": 0,
+        "buffered_readings": 0,
+        "segment_resets": 0,
+        "score": 81,
+        "threshold_decision": 0,
+        "alert_state": 0,
+        "episode_start": 0,
+        "simulated_notification": 0,
+        "no_actual_notification": 0
+      },
+      "all_checks_passed": false,
+      "failed_source_record_ids": [
+        "12640",
+        "47590",
+        "54430",
+        "70400",
+        "70410",
+        "70420",
+        "70430",
+        "70440",
+        "70450",
+        "70460",
+        "70470",
+        "70480",
+        "70490",
+        "70500",
+        "70510",
+        "70520",
+        "70530",
+        "70540",
+        "70550",
+        "70560"
+      ]
+    },
+    "single_request_audit": {
+      "observations": 75,
+      "expected_scored": 16,
+      "actual_scored": 16,
+      "maximum_absolute_score_difference": 1.6391277313232422e-07,
+      "mismatch_counts": {
+        "scored_coverage": 0,
+        "ready": 0,
+        "buffered_readings": 0,
+        "segment_resets": 0,
+        "score": 0,
+        "threshold_decision": 0,
+        "alert_state": 0,
+        "episode_start": 0,
+        "simulated_notification": 0,
+        "no_actual_notification": 0
+      },
+      "all_checks_passed": true,
+      "failed_source_record_ids": []
+    },
+    "f001_regions": [
+      {
+        "region": "F001_warning",
+        "observations": 6301,
+        "scored": 6212,
+        "threshold_exceedances": 892,
+        "active_alert_observations": 9,
+        "simulated_notifications": 9
+      },
+      {
+        "region": "F001_failure",
+        "observations": 8657,
+        "scored": 8598,
+        "threshold_exceedances": 8472,
+        "active_alert_observations": 8340,
+        "simulated_notifications": 56
+      }
+    ],
+    "request_count": 174,
+    "replay_elapsed_seconds": 10.79367000000002,
+    "in_process_median_request_ms": 10.6467500000349,
+    "in_process_p95_request_ms": 40.791384999954516,
+    "absolute_score_tolerance": 1e-06,
+    "relative_score_tolerance": 2e-05,
+    "passed": false
+  },
+  "test_partition_accessed": false,
+  "checkpoint_retrained": false,
+  "threshold_changed": false,
+  "policy_changed": false,
+  "actual_notifications_sent": false,
+  "live_service_deployed": false,
+  "api_demo_qualified": false,
+  "limitations": [
+    "Local-only process-memory state; lost on restart, no multi-worker sharing or durable queue.",
+    "No authentication or internet-facing hardening; do not expose outside loopback.",
+    "Timestamps are dataset local-naive seconds, not UTC. No inferred timezone.",
+    "HTTP replay covers selected whole development segments, not all sensor rows.",
+    "Full development policy parity uses cached scores, not full end-to-end GPU replay.",
+    "Unreported periods are not confirmed healthy. Primary failed the held-out screen.",
+    "TestClient in-process timings are not network benchmarks.",
+    "No actual maintenance actions or notifications."
+  ],
+  "mlflow_tracking": {
+    "logged": true,
+    "run_id": "75ce6a7b3743486b82eae47f1632ed0d"
+  }
+}
