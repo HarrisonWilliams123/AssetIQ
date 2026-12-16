@@ -1,0 +1,260 @@
+{
+  "project": "AssetIQ",
+  "phase": "experimental_model_packaging",
+  "package_id": "PK01_C01_CUDA",
+  "candidate": "C01",
+  "model": "A01",
+  "policy": "P03",
+  "readiness_mode": "R01",
+  "deployment_status": "experimental_offline_only",
+  "production_approved": false,
+  "production_model_selected": false,
+  "source_gold_version": 0,
+  "source_protocol_sha256": "6a350464df2778d29b180acf90c381c03b684231eefb374ed3c8d257de87977d",
+  "frozen_checkpoint_preserved": true,
+  "model_retrained": false,
+  "scaler_refitted": false,
+  "thresholds_changed": false,
+  "alert_policy_changed": false,
+  "test_partition_previously_evaluated": true,
+  "test_partition_accessed_in_this_notebook": false,
+  "held_out_evidence": {
+    "documented_events": 3,
+    "detected_events": 3,
+    "events_passing_full_exploratory_screen": 0,
+    "maximum_detection_delay_minutes": 250.516666666667,
+    "unreported_alert_episodes_per_day": 1.562041721632,
+    "unreported_alert_occupancy_pct": 1.736224104056
+  },
+  "freeze_recovery_documented": true,
+  "full_evaluation_code_git_frozen_before_export": false,
+  "bundle_manifest": {
+    "package_id": "PK01_C01_CUDA",
+    "candidate": "C01",
+    "status": "experimental_offline_only",
+    "production_approved": false,
+    "inference_device": "cuda",
+    "cpu_fallback": false,
+    "bundle_files": {
+      "gru_state_dict.pt": "5b231af932466cdc56afc8f1b5a163b4d64ea5aa31f5e5c191bee313393bea88",
+      "contract.json": "19cbc7a39926d5036cafa84a5c2c3847c5a2ff32ff4b20ffc24701f761c9e196"
+    },
+    "inference_source_sha256": {
+      "src/assetiq/assetiq_cuda_window_scorer.py": "1af458473b5852e3d2d36aa42ea6e90f16be33c23ffe55f40a2721a78f3c5f69",
+      "src/assetiq/mlflow_cuda_entrypoint.py": "60d9ce46934b8b2d70246ee069eb4432c4402970be22d2d547845c3272b4d41e"
+    },
+    "frozen_protocol_sha256": "6a350464df2778d29b180acf90c381c03b684231eefb374ed3c8d257de87977d",
+    "model_features": [
+      "tp2",
+      "tp3",
+      "h1",
+      "dv_pressure",
+      "reservoirs",
+      "oil_temperature",
+      "motor_current",
+      "comp",
+      "dv_eletric",
+      "towers",
+      "mpg",
+      "lps",
+      "pressure_switch",
+      "oil_level",
+      "caudal_impulses"
+    ],
+    "sequence_length": 60,
+    "policy_threshold": 12.029289245605469,
+    "checkpoint_sha256": "5b231af932466cdc56afc8f1b5a163b4d64ea5aa31f5e5c191bee313393bea88"
+  },
+  "score_contract": {
+    "dtype": "float32",
+    "shape": [
+      "batch",
+      60,
+      15
+    ],
+    "feature_names": [
+      "tp2",
+      "tp3",
+      "h1",
+      "dv_pressure",
+      "reservoirs",
+      "oil_temperature",
+      "motor_current",
+      "comp",
+      "dv_eletric",
+      "towers",
+      "mpg",
+      "lps",
+      "pressure_switch",
+      "oil_level",
+      "caudal_impulses"
+    ],
+    "digital_features": [
+      "comp",
+      "dv_eletric",
+      "towers",
+      "mpg",
+      "lps",
+      "pressure_switch",
+      "oil_level",
+      "caudal_impulses"
+    ],
+    "oldest_first": true,
+    "max_batch_size": 512,
+    "intra_segment_interval_seconds": [
+      8,
+      15
+    ],
+    "requires_same_asset_and_segment": true,
+    "missing_values_allowed": false,
+    "timestamp_validation": "required_in_caller"
+  },
+  "output_contract": {
+    "dtype": "float32",
+    "shape": [
+      "batch"
+    ],
+    "name": "anomaly_score",
+    "definition": "last_timestep_mean_squared_reconstruction_error",
+    "higher_score_more_anomalous": true,
+    "probability": false,
+    "alert_state_included": false
+  },
+  "cpu_diagnostic": {
+    "device": "cpu",
+    "windows": 1152,
+    "previous_absolute_tolerance": 1e-05,
+    "previous_relative_tolerance": 0.0001,
+    "mismatched_scores": 782,
+    "maximum_absolute_error": 0.07808685302734375,
+    "mean_absolute_error": 0.0011104598634119611,
+    "threshold_decision_mismatches": 7,
+    "numeric_parity_passed": false,
+    "cpu_qualified": false,
+    "decision": "CPU not qualified for serving; no fallback or threshold retuning."
+  },
+  "inference_device": "cuda",
+  "cpu_fallback": false,
+  "batch_size_qualification": [
+    {
+      "batch_size": 64,
+      "sampled_windows": 1152,
+      "maximum_absolute_difference": 1.52587890625e-05,
+      "numeric_parity_passed": true,
+      "threshold_decision_mismatches": 0,
+      "qualified_for_demo": true
+    },
+    {
+      "batch_size": 1,
+      "sampled_windows": 1152,
+      "maximum_absolute_difference": 2.0503997802734375e-05,
+      "numeric_parity_passed": true,
+      "threshold_decision_mismatches": 0,
+      "qualified_for_demo": true
+    }
+  ],
+  "single_window_demo_qualified": true,
+  "parity": {
+    "device": "cuda",
+    "sampled_development_windows": 1152,
+    "sample_counts": {
+      "train": 576,
+      "validation": 576
+    },
+    "absolute_tolerance": 1e-06,
+    "relative_tolerance": 2e-05,
+    "partition_results": [
+      {
+        "dataset_split": "train",
+        "sampled_windows": 576,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "threshold_decision_differences": 0,
+        "numerical_parity_passed": true
+      },
+      {
+        "dataset_split": "validation",
+        "sampled_windows": 576,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "threshold_decision_differences": 0,
+        "numerical_parity_passed": true
+      }
+    ],
+    "maximum_absolute_difference": 0.0,
+    "threshold_decision_differences": 0,
+    "numerical_parity_passed": true,
+    "repeatability_passed": true,
+    "single_batch_parity_passed": true,
+    "mlflow_reload_parity_passed": true,
+    "registry_reload_parity_passed": true
+  },
+  "input_rejection_tests": {
+    "short_window": true,
+    "wrong_feature_count": true,
+    "not_float32": true,
+    "nan": true,
+    "inf": true,
+    "invalid_binary": true,
+    "empty_batch": true,
+    "oversized_batch": true
+  },
+  "cuda_benchmark": [
+    {
+      "batch_size": 1,
+      "median_batch_latency_ms": 1.4715000002070155,
+      "p95_batch_latency_ms": 2.629159999833063,
+      "windows_per_second_at_median": 679.578661134432
+    },
+    {
+      "batch_size": 16,
+      "median_batch_latency_ms": 1.4488000001620094,
+      "p95_batch_latency_ms": 2.0446799998353518,
+      "windows_per_second_at_median": 11043.62230688213
+    },
+    {
+      "batch_size": 64,
+      "median_batch_latency_ms": 2.4445999997624313,
+      "p95_batch_latency_ms": 5.99577999996654,
+      "windows_per_second_at_median": 26180.152174678715
+    },
+    {
+      "batch_size": 128,
+      "median_batch_latency_ms": 3.4064999999827705,
+      "p95_batch_latency_ms": 5.8996399998704865,
+      "windows_per_second_at_median": 37575.22383697267
+    }
+  ],
+  "mlflow": {
+    "version": "3.12.0",
+    "run_id": "d5964eca0bc34e86b7362556b664626f",
+    "model_uri": "models:/m-6078fa9f487c42a0aa7229486bf530aa",
+    "registered_model_name": "AssetIQ_C01_CUDA_Experimental",
+    "registered_model_version": "1",
+    "registry_uri": "models:/AssetIQ_C01_CUDA_Experimental/1",
+    "production_alias_assigned": false
+  },
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "python": "3.14.11"
+  },
+  "service_deployed": false,
+  "alert_policy_replayed": false,
+  "actual_notifications_sent": false,
+  "limitations": [
+    "Not approved for operational or safety-critical maintenance decisions.",
+    "Only one asset and three held-out documented events; C01 failed the full screen.",
+    "Scores are not failure probabilities. Unreported periods are not known healthy.",
+    "Caller must validate timestamps, continuity, feature order and warm-up.",
+    "Stateless window scoring only; no alert or notification policy is executed.",
+    "CPU inference changed threshold decisions; CPU serving is not qualified. CUDA is required.",
+    "Development parity uses a deterministic sample, not every development window.",
+    "Near-threshold numeric differences must be considered before stateful replay.",
+    "Registry loading was tested in the same CUDA environment; clean GPU-container portability is unverified.",
+    "CPU execution was rejected; CUDA-only model and no automatic device fallback.",
+    "Single-window service requires its own batch-size, request and streaming-policy qualification."
+  ]
+}

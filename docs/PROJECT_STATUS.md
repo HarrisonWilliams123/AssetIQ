@@ -308,4 +308,19 @@ Phase 7.5 - Final Held-Out Model Evaluation
 - MLflow held-out experiment tracking
 - Experimental deployment limitations documented
 
-## Next Milestone - MLOps and Model Deployment
+Phase 8.1 - Model Packaging and MLflow Model Registry
+
+- Frozen model checkpoint integrity validation
+- Portable PyTorch inference bundle
+- Model input and output contract definition
+- CPU and CUDA numerical parity analysis
+- CUDA-based inference qualification
+- Single-window and batch inference validation
+- CPU inference rejection and fallback prevention
+- Inference latency and throughput benchmarking
+- Reusable inference module implementation
+- MLflow model serialization and reload validation
+- Versioned MLflow Model Registry registration
+- Experimental deployment limitations documented
+
+## Next Milestone - MLOps and Model Deployment: Continuation
