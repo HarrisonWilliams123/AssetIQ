@@ -1,0 +1,11 @@
+{
+  "protocol_id": "FE01",
+  "original_protocol_commit": "d79c66a39d855b0995897e20d2a881d469460ff9",
+  "original_frozen_code_cells": 2,
+  "frozen_notebook_hash": "066a0067980c70f3ea8e34d6ad53e06d624fc7cffe0b44b83d55d0b393d1facf",
+  "complete_evaluation_code_cells": 11,
+  "evaluation_runner_hash": "4d5569da4d284eb42b4b772183cc979899b6121235fc3967ee706839228fb8e8",
+  "protocol_content_changed": false,
+  "reason": "Notebook cells were added incrementally.",
+  "note": "Original candidate protocol preserved. Complete evaluation notebook provided before test export is recorded separately before test model scoring."
+}
