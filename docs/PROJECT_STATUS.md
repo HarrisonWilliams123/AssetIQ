@@ -356,4 +356,21 @@ Phase 8.3 - Docker CUDA Containerization
 - Single-request and fixed-branch inference parity validation
 - HTTP latency benchmarking across 129 batch requests
 
-## Next Milestone - MLOps and Model Deployment: CI/CD Pipelibe and Automated Testing
+Phase 8.4 - CI/CD Pipeline and Automated Testing
+
+- Github actions CI/CD workflow implementation
+- Automated pull request and branch-based validation
+- GitHub-hosted Linux runner integration
+- Pinned Python and CPU test dependency configuration
+- Automated Python source syntax validation
+- FastAPI and fixed-batch inference regression testing
+- Automated JUnit test reporting and aritfact generation
+- CT01 qualification evidence and provenance verification
+- Cross-platform LF/CRLF source integrity validation
+- Automated rejection of modified or unqualified serving code
+- Git commit ancestry and model registry provenance verification
+- Branch-restricted experimental continuous delivery
+- Successful GitHub-hosted continuous integration validation
+- Successful continuous delivery validation on the main branch
+
+## Next Milestone - MLOps and Model Deployment: Azure Cloud Deployment
