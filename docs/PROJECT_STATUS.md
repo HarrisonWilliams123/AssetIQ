@@ -293,4 +293,19 @@ Phase 7.4 - Inference Readiness Optimization
 - MLflow inference readiness tracking
 - Held-out test partition preservation
 
-## Next Milestone - Final Candidate Selection and Held-Out Evaluation
+Phase 7.5 - Final Held-Out Model Evaluation
+
+- Frozen model candidate selection
+- Versioned Databricks test partition export
+- Git-based evaluation protocol verification
+- Frozen checkpoint and preprocessing restoration
+- Held-out temporal sequence inference
+- Four-candidate performance comparison
+- Three-event documented failure evaluation
+- Detection latency and early-warning analysis
+- Alert burden and occupancy evaluation
+- Generalization and deployment readiness assessment
+- MLflow held-out experiment tracking
+- Experimental deployment limitations documented
+
+## Next Milestone - MLOps and Model Deployment
