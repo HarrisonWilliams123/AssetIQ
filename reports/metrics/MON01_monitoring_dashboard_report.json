@@ -1,0 +1,233 @@
+{
+  "report_id": "MON01",
+  "phase": "experimental_monitoring_dashboard",
+  "created_utc": "2026-12-22T01:35:52.638704+00:00",
+  "run_id": "34ec700683",
+  "source_commit": "dbc435227e70cebcc06ce47c0a482cb76fb84a83",
+  "source_CT01_sha256": "dc0bb4d65ab93d01ed999e16530070f0d368e9071192250cbb2f816efa0d5869",
+  "source_AZH01_sha256": "81c0db3b978e6f0c37385f26c44ad659137693afde9e66405d072c07dce8f404",
+  "source_image_id": "sha256:7f76317bd6da4927bfc9708f7e4d044130fdc643418c45f65bc6400393e51349",
+  "source_image_fingerprint": "e311d200b40e5d594dbf99716ddd978dd3ea38b816891f8006a01367a43ff352",
+  "registry_uri": "models:/AssetIQ_C01_CUDA_Experimental/1",
+  "candidate": "C01",
+  "policy": "P03",
+  "readiness_mode": "R01",
+  "inference_location": "local_cuda_edge",
+  "inference_device": "cuda",
+  "cpu_fallback": false,
+  "production_approved": false,
+  "deployment_status": "experimental_offline_only",
+  "azure_resources_created": false,
+  "actual_notifications_sent": false,
+  "public_api_exposed": false,
+  "test_partition_accessed": false,
+  "checkpoint_retrained": false,
+  "threshold_changed": false,
+  "fresh_local_http_capture": true,
+  "dashboard_generated": true,
+  "monitoring_demo_qualified": true,
+  "capture_qualified": true,
+  "container_cleanup_confirmed": true,
+  "source_development_cache_sha256": "449f2976e3dc554a5baf74a1e8b0d5cd80681fbfbb68f27a18eceefa739b6094",
+  "frozen_threshold": 12.029289245605469,
+  "absolute_score_tolerance": 1e-06,
+  "relative_score_tolerance": 2e-05,
+  "local_loopback_only": true,
+  "api_health_ready": true,
+  "readiness_probe_attempts": 5,
+  "cold_ready_seconds": 8.056351499999437,
+  "batch_http_audits": {
+    "train": {
+      "observations": 7114,
+      "expected_scored": 6996,
+      "actual_scored": 6996,
+      "maximum_absolute_score_difference": 0.0,
+      "mismatch_counts": {
+        "timestamp": 0,
+        "segment_id": 0,
+        "ready": 0,
+        "buffered_readings": 0,
+        "reset_reason": 0,
+        "status": 0,
+        "threshold_exceeded": 0,
+        "alert_active": 0,
+        "alert_episode_started": 0,
+        "simulated_notification": 0,
+        "real_notification_sent": 0,
+        "scored_coverage": 0,
+        "score": 0
+      },
+      "failed_source_record_ids": [],
+      "all_checks_passed": true
+    },
+    "validation": {
+      "observations": 23544,
+      "expected_scored": 23337,
+      "actual_scored": 23337,
+      "maximum_absolute_score_difference": 0.0,
+      "mismatch_counts": {
+        "timestamp": 0,
+        "segment_id": 0,
+        "ready": 0,
+        "buffered_readings": 0,
+        "reset_reason": 0,
+        "status": 0,
+        "threshold_exceeded": 0,
+        "alert_active": 0,
+        "alert_episode_started": 0,
+        "simulated_notification": 0,
+        "real_notification_sent": 0,
+        "scored_coverage": 0,
+        "score": 0
+      },
+      "failed_source_record_ids": [],
+      "all_checks_passed": true
+    }
+  },
+  "single_request_audit": {
+    "observations": 75,
+    "expected_scored": 16,
+    "actual_scored": 16,
+    "maximum_absolute_score_difference": 0.0,
+    "mismatch_counts": {
+      "timestamp": 0,
+      "segment_id": 0,
+      "ready": 0,
+      "buffered_readings": 0,
+      "reset_reason": 0,
+      "status": 0,
+      "threshold_exceeded": 0,
+      "alert_active": 0,
+      "alert_episode_started": 0,
+      "simulated_notification": 0,
+      "real_notification_sent": 0,
+      "scored_coverage": 0,
+      "score": 0
+    },
+    "failed_source_record_ids": [],
+    "all_checks_passed": true
+  },
+  "stream_status_checks_passed": 195,
+  "same_ct01_replay_population": true,
+  "test_partition_rejected": true,
+  "all_streams_reset": true,
+  "request_status_counts": {
+    "200": 394,
+    "422": 1,
+    "404": 4
+  },
+  "quality": {
+    "observations": 30658,
+    "scored_observations": 30333,
+    "warming_up_observations": 325,
+    "scored_coverage_pct": 98.93991780285732,
+    "nonfinite_sensor_values": 0,
+    "invalid_digital_sensor_values": 0,
+    "duplicate_source_record_ids": 0,
+    "stream_resets": 6,
+    "simulated_alert_episode_starts": 77,
+    "simulated_notifications": 77,
+    "real_notifications": 0
+  },
+  "batch_http_timings": {
+    "request_count": 120,
+    "median_ms": 23.216199999296805,
+    "p95_ms": 29.93659999992815,
+    "max_ms": 419.93340000044554
+  },
+  "single_http_timings": {
+    "request_count": 75,
+    "median_ms": 1.875800000561867,
+    "p95_ms": 7.605310001054022,
+    "max_ms": 8.144200000970159
+  },
+  "historical_azh01_cloud_to_edge_batch_http_timings": {
+    "request_count": 120,
+    "median_ms": 134.23560100000032,
+    "p95_ms": 238.18039929998065
+  },
+  "historical_azure_monitor_metrics": {
+    "Percentage CPU": {
+      "status": "pending_or_no_data",
+      "points": 0,
+      "aggregation": "Average",
+      "value": null
+    },
+    "Network In Total": {
+      "status": "pending_or_no_data",
+      "points": 0,
+      "aggregation": "Total",
+      "value": null
+    },
+    "Network Out Total": {
+      "status": "pending_or_no_data",
+      "points": 0,
+      "aggregation": "Total",
+      "value": null
+    }
+  },
+  "segments": [
+    {
+      "id": "train_1",
+      "partition": "train",
+      "count": 4654,
+      "scored": 4595,
+      "alert_episodes": 0,
+      "simulated_notifications": 0
+    },
+    {
+      "id": "train_2",
+      "partition": "train",
+      "count": 2460,
+      "scored": 2401,
+      "alert_episodes": 0,
+      "simulated_notifications": 0
+    },
+    {
+      "id": "validation_85",
+      "partition": "validation",
+      "count": 8009,
+      "scored": 7950,
+      "alert_episodes": 9,
+      "simulated_notifications": 9
+    },
+    {
+      "id": "validation_86",
+      "partition": "validation",
+      "count": 30,
+      "scored": 0,
+      "alert_episodes": 0,
+      "simulated_notifications": 0
+    },
+    {
+      "id": "validation_87",
+      "partition": "validation",
+      "count": 6175,
+      "scored": 6116,
+      "alert_episodes": 9,
+      "simulated_notifications": 9
+    },
+    {
+      "id": "validation_88",
+      "partition": "validation",
+      "count": 9330,
+      "scored": 9271,
+      "alert_episodes": 59,
+      "simulated_notifications": 59
+    }
+  ],
+  "capture_sha256": "ab500f5fcbb03c6a3f9db913d562dff705697eac48f2d5270b3f3ede7d2874f2",
+  "dashboard_sha256": "d38abed55c20e1532f57df0d97f913308bfe2197a4a0598264955b15de282aec",
+  "dashboard_mode": "interactive_accelerated_playback_of_real_development_http_capture",
+  "dashboard_live_sensor_connection": false,
+  "real_notifications_sent": false,
+  "dashboard_browser_interaction_tested_by_notebook": false,
+  "limitations": [
+    "Experimental development replay, not a permanently running monitoring service.",
+    "No production approval, live equipment data, real notifications or model retuning.",
+    "Azure Monitor metrics historical; unavailable values are not zero-filled.",
+    "Local measured HTTP latency includes the local service path; AZH01 historical timings include network/SSH.",
+    "Dashboard file includes authorized development sensor observations and is kept in ignored artifacts.",
+    "Python capture/checksum and HTML generation qualified; browser playback should be manually smoke-tested."
+  ]
+}

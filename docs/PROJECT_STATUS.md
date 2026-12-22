@@ -387,4 +387,12 @@ Phase 8.5 - Azure Hybrid Cloud-Edge Deployment
 - Automated Azure VM deallocation and local container cleanup
 - Azure Monitor platform metrics collection implemened; samples unavailable during qualification
 
-## Next Milestone - Monitoring Dashboard and Operational Observability
+Phase 8.6 - Monitoring Dashboard
+
+- Implemented interactive monitoring dashboard for CUDA-based anomaly detection
+- Integrated verified FastAPI inference responses, anomaly scores, sensor measurements, stream readiness, and simulated alerts
+- Integrated historical Docker and Azure deployment performance
+- Verified container cleanup and loopback-only API access
+- Preserved frozen model, threshold, and held-out test isolation
+
+## Next Milestone - Dashboard Operational Observability
