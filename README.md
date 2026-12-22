@@ -51,9 +51,9 @@ validation of the MetroPT-3 industrial sensor dataset.
 - [x] Bronze, Silver, and Gold Delta Tables
 - [x] Time-series feature engineering
 - [x] Statistical and machine learning baselines
-- [] PyTorch deep learning
-- [] MLflow experiment tracking
-- [] FastAPI inference service
-- [] Docker containerization
+- [x] PyTorch deep learning
+- [x] MLflow experiment tracking
+- [x] FastAPI inference service
+- [x] Docker containerization
 - [] Monitoring dashboard
 - [] Azure deployment
