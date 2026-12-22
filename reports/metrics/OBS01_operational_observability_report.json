@@ -1,0 +1,259 @@
+{
+  "report_id": "OBS01",
+  "phase": "experimental_operational_observability",
+  "run_id": "676b944c58",
+  "created_utc": "2026-12-22T02:00:11.720773+00:00",
+  "source_commit": "362ff5e32d7852be0cc317f650098a3b20730c57",
+  "source_CT01_sha256": "dc0bb4d65ab93d01ed999e16530070f0d368e9071192250cbb2f816efa0d5869",
+  "source_AZH01_sha256": "81c0db3b978e6f0c37385f26c44ad659137693afde9e66405d072c07dce8f404",
+  "source_MON01_sha256": "a5439ce7a72c17c55b712baf3681cd50ab5d1c4544d3b27703209311c567583c",
+  "source_image_id": "sha256:7f76317bd6da4927bfc9708f7e4d044130fdc643418c45f65bc6400393e51349",
+  "source_image_fingerprint": "e311d200b40e5d594dbf99716ddd978dd3ea38b816891f8006a01367a43ff352",
+  "registry_uri": "models:/AssetIQ_C01_CUDA_Experimental/1",
+  "candidate": "C01",
+  "policy": "P03",
+  "readiness_mode": "R01",
+  "inference_device": "cuda",
+  "cpu_fallback": false,
+  "production_approved": false,
+  "azure_resources_created": false,
+  "real_notifications_sent": false,
+  "test_partition_accessed": false,
+  "threshold_changed": false,
+  "checkpoint_retrained": false,
+  "deployment_status": "experimental_offline_only",
+  "public_api_exposed": false,
+  "local_loopback_only": true,
+  "observability_demo_qualified": true,
+  "container_cleanup_confirmed": true,
+  "demo_objectives": {
+    "batch_p95_ms": 100.0,
+    "cold_ready_seconds": 90.0,
+    "restart_ready_seconds": 90.0,
+    "unexpected_normal_service_errors": 0
+  },
+  "frozen_threshold": 12.029289245605469,
+  "source_development_cache_sha256": "449f2976e3dc554a5baf74a1e8b0d5cd80681fbfbb68f27a18eceefa739b6094",
+  "cold_ready_seconds": 12.238392600000225,
+  "cold_ready_probe_attempts": 5,
+  "batch_http_audits": {
+    "train": {
+      "observations": 7114,
+      "expected_scored": 6996,
+      "actual_scored": 6996,
+      "maximum_absolute_score_difference": 0.0,
+      "mismatch_counts": {
+        "timestamp": 0,
+        "segment_id": 0,
+        "ready": 0,
+        "buffered_readings": 0,
+        "reset_reason": 0,
+        "status": 0,
+        "threshold_exceeded": 0,
+        "alert_active": 0,
+        "alert_episode_started": 0,
+        "simulated_notification": 0,
+        "real_notification_sent": 0,
+        "scored_coverage": 0,
+        "score": 0
+      },
+      "failed_source_record_ids": [],
+      "all_checks_passed": true
+    },
+    "validation": {
+      "observations": 23544,
+      "expected_scored": 23337,
+      "actual_scored": 23337,
+      "maximum_absolute_score_difference": 0.0,
+      "mismatch_counts": {
+        "timestamp": 0,
+        "segment_id": 0,
+        "ready": 0,
+        "buffered_readings": 0,
+        "reset_reason": 0,
+        "status": 0,
+        "threshold_exceeded": 0,
+        "alert_active": 0,
+        "alert_episode_started": 0,
+        "simulated_notification": 0,
+        "real_notification_sent": 0,
+        "scored_coverage": 0,
+        "score": 0
+      },
+      "failed_source_record_ids": [],
+      "all_checks_passed": true
+    }
+  },
+  "batch_stream_status_checks": 120,
+  "replay_elapsed_seconds": 9.693334399999003,
+  "same_ct01_replay_population": true,
+  "invalid_sensor_rejected": true,
+  "duplicate_timestamp_rejected": true,
+  "rejected_request_state_unchanged": true,
+  "unknown_stream_rejected": true,
+  "planned_health_interruption_observed": true,
+  "restart_ready_seconds": 4.473994100000709,
+  "restart_ready_probe_attempts": 3,
+  "planned_stop_to_ready_seconds": 8.411710899999889,
+  "process_local_state_reset_verified": true,
+  "recovery_inference_audit": {
+    "observations": 60,
+    "expected_scored": 1,
+    "actual_scored": 1,
+    "maximum_absolute_score_difference": 0.0,
+    "mismatch_counts": {
+      "timestamp": 0,
+      "segment_id": 0,
+      "ready": 0,
+      "buffered_readings": 0,
+      "reset_reason": 0,
+      "status": 0,
+      "threshold_exceeded": 0,
+      "alert_active": 0,
+      "alert_episode_started": 0,
+      "simulated_notification": 0,
+      "real_notification_sent": 0,
+      "scored_coverage": 0,
+      "score": 0
+    },
+    "failed_source_record_ids": [],
+    "all_checks_passed": true
+  },
+  "controlled_recovery_passed": true,
+  "fresh_local_observability_capture": true,
+  "batch_http_timings": {
+    "request_count": 120,
+    "median_ms": 25.352499998916755,
+    "p95_ms": 125.55083500037654,
+    "max_ms": 338.40240000063204
+  },
+  "historical_MON01_batch_http_timings": {
+    "request_count": 120,
+    "median_ms": 23.216199999296805,
+    "p95_ms": 29.93659999992815,
+    "max_ms": 419.93340000044554
+  },
+  "normal_service_request_count": 248,
+  "unexpected_normal_service_errors": 0,
+  "request_counts_by_category": {
+    "startup_poll": 5,
+    "normal_service": 128,
+    "normal_batch": 120,
+    "expected_rejection": 7,
+    "drill_setup": 1,
+    "planned_outage": 1,
+    "restart_poll": 3,
+    "recovery_verification": 1
+  },
+  "observed_http_status_counts": {
+    "transport_error": 7,
+    "200": 252,
+    "404": 5,
+    "422": 1,
+    "409": 1
+  },
+  "expected_rejection_count": 7,
+  "container_sample_count": 7,
+  "container_resource_summary": {
+    "cpu_percent": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 0.2,
+      "median": 0.28,
+      "maximum_observed": 22.12
+    },
+    "memory_used_bytes": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 708942233.6,
+      "median": 948961280.0,
+      "maximum_observed": 949170995.2
+    },
+    "memory_limit_bytes": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 16685947944.96,
+      "median": 16685947944.96,
+      "maximum_observed": 16685947944.96
+    },
+    "network_rx_bytes": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 2850.0,
+      "median": 5530000.0,
+      "maximum_observed": 11000000.0
+    },
+    "network_tx_bytes": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 1830.0,
+      "median": 4850000.0,
+      "maximum_observed": 9740000.0
+    },
+    "process_count": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 29,
+      "median": 30.0,
+      "maximum_observed": 30
+    }
+  },
+  "host_gpu_resource_summary": {
+    "gpu_utilization_percent": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 0.0,
+      "median": 0.0,
+      "maximum_observed": 3.0
+    },
+    "gpu_memory_used_mib": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 1457.0,
+      "median": 1630.0,
+      "maximum_observed": 1631.0
+    },
+    "gpu_memory_total_mib": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 12282.0,
+      "median": 12282.0,
+      "maximum_observed": 12282.0
+    },
+    "gpu_temperature_c": {
+      "status": "observed",
+      "points": 7,
+      "minimum": 34.0,
+      "median": 35.0,
+      "maximum_observed": 35.0
+    }
+  },
+  "gpu_sample_scope": "host_device_wide_not_container_attributed",
+  "demo_objective_results": {
+    "batch_p95_ms": false,
+    "cold_ready_seconds": true,
+    "restart_ready_seconds": true,
+    "unexpected_normal_service_errors": true
+  },
+  "all_demo_objectives_met": false,
+  "capture_qualified": true,
+  "diagnostic_sha256": {
+    "events.jsonl": "3f62ae19f2d07e5d98b228251353b3381de2f5081911a22a18cadd5bfeee8cc5",
+    "requests.json": "dc219ec5d88a32b6e73cf82a5717a9df7c503c7c6182a26540e095309d6a7b26",
+    "resource_samples.json": "af950aeff6482f94a938cbb118c596f019bf2b0f3f7c96b13634bb639113c04f"
+  },
+  "dashboard_generated": true,
+  "dashboard_sha256": "a76cb5b2f0afbc227ccd67c2c2a40b9824cea671aea109d58620965c878d1265",
+  "prometheus_snapshot_sha256": "79388c8098d7e1addeaa8234333f9e1680284ae235a963e0c1229810d9743990",
+  "prometheus_exporter_deployed": false,
+  "dashboard_browser_verified_by_notebook": false,
+  "limitations": [
+    "Bounded local CUDA experiment only; no availability SLA, continuous monitoring, or production approval.",
+    "Docker samples taken between requests are point observations, not measured peaks.",
+    "Host GPU samples are not attributed to the container; unavailable values remain null.",
+    "Expected rejection, planned outage and readiness polls are separate from normal-service outcomes.",
+    "Process-local state resets on restart by design; durable state and automatic recovery are not implemented.",
+    "Historical cloud metrics remain unchanged. No Azure resources created.",
+    "HTML generated and checksum recorded; browser rendering requires manual review."
+  ]
+}
