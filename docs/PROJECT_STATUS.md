@@ -373,4 +373,18 @@ Phase 8.4 - CI/CD Pipeline and Automated Testing
 - Successful GitHub-hosted continuous integration validation
 - Successful continuous delivery validation on the main branch
 
-## Next Milestone - MLOps and Model Deployment: Azure Cloud Deployment
+Phase 8.5 - Azure Hybrid Cloud-Edge Deployment
+
+- Deployment cost estimation and resource lifecycle management
+- Azure Container Registry publication of the qualified CUDA image
+- Immutable container digest and filesystem integrity verification
+- Azure Linux VM provisioning and configuration
+- Registry-scoped, pull-only managed identity authentication
+- Encrypted SSH-based cloud-to-edge communication
+- Loopback-only FastAPI inference endpoint
+- Hybrid cloud-edge CUDA inference architecture
+- Zero anomaly score, threshold decision, and alert-state discrepancies
+- Automated Azure VM deallocation and local container cleanup
+- Azure Monitor platform metrics collection implemened; samples unavailable during qualification
+
+## Next Milestone - Monitoring Dashboard and Operational Observability

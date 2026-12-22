@@ -1,0 +1,238 @@
+{
+  "project": "AssetIQ",
+  "phase": "experimental_azure_hybrid_cloud_edge",
+  "report_id": "AZH01",
+  "created_utc": "2026-12-22T00:52:05.499778+00:00",
+  "run_id": "731c746256",
+  "region": "westus3",
+  "vm_size": "Standard_D2as_v4",
+  "source_commit": "47e1a331bc713eaeb8b12f8758f581e1f1e8af6e",
+  "source_ct01_sha256": "dc0bb4d65ab93d01ed999e16530070f0d368e9071192250cbb2f816efa0d5869",
+  "source_ci01_report_sha256": "39379bc40ec4d5838d54c196d2c9c46d4ba1f7ca89fc791741149a0317cd9cd1",
+  "source_local_image_id": "sha256:7f76317bd6da4927bfc9708f7e4d044130fdc643418c45f65bc6400393e51349",
+  "source_image_fingerprint": "e311d200b40e5d594dbf99716ddd978dd3ea38b816891f8006a01367a43ff352",
+  "operator_reported_hosted_actions_run": "https://github.com/HarrisonWilliams123/AssetIQ/actions/runs/123456789",
+  "price_source": "retail_api",
+  "vm_compute_hourly_estimate_usd": 0.096,
+  "planned_compute_only_usd": 0.192,
+  "production_approved": false,
+  "deployment_status": "experimental_offline_only",
+  "test_partition_accessed": false,
+  "checkpoint_retrained": false,
+  "scaler_refitted": false,
+  "threshold_changed": false,
+  "policy_changed": false,
+  "actual_notifications_sent": false,
+  "public_api_exposed": false,
+  "hybrid_demo_qualified": true,
+  "azure_gpu_inference_executed": false,
+  "inference_location": "local_cuda_edge",
+  "cloud_http_client_executed": true,
+  "cpu_fallback": false,
+  "inference_device": "cuda",
+  "candidate": "C01",
+  "policy": "P03",
+  "readiness_mode": "R01",
+  "registry_uri": "models:/AssetIQ_C01_CUDA_Experimental/1",
+  "execution_batch_size": 512,
+  "absolute_score_tolerance": 1e-06,
+  "relative_score_tolerance": 2e-05,
+  "acr_manifest_digest": "sha256:7f76317bd6da4927bfc9708f7e4d044130fdc643418c45f65bc6400393e51349",
+  "image_published_to_authenticated_acr": true,
+  "acr_admin_enabled": false,
+  "acr_sku": "Basic",
+  "scheduled_auto_shutdown_utc_hhmm": "0302",
+  "remote_image_fingerprint": "e311d200b40e5d594dbf99716ddd978dd3ea38b816891f8006a01367a43ff352",
+  "image_fingerprint_match": true,
+  "cloud_synthetic_api_tests_passed": 14,
+  "cloud_no_gpu_rejection_passed": true,
+  "local_cuda_runtime": {
+    "python": "3.14.11",
+    "torch": "2.11.0+cu128",
+    "cuda_build": "12.8",
+    "cudnn": 91900,
+    "device": "NVIDIA GeForce RTX 4070",
+    "capability": [
+      8,
+      9
+    ]
+  },
+  "cloud_client_hostname": "assetiq-client",
+  "api_loopback_health_passed": true,
+  "ssh_host_key_pinned": true,
+  "remote_forward_loopback_only": true,
+  "local_api_loopback_only": true,
+  "batch_http_audits": {
+    "train": {
+      "observations": 7114,
+      "expected_scored": 6996,
+      "actual_scored": 6996,
+      "maximum_absolute_score_difference": 0.0,
+      "mismatch_counts": {
+        "timestamp": 0,
+        "segment_id": 0,
+        "ready": 0,
+        "buffered_readings": 0,
+        "reset_reason": 0,
+        "status": 0,
+        "threshold_exceeded": 0,
+        "alert_active": 0,
+        "alert_episode_started": 0,
+        "simulated_notification": 0,
+        "real_notification_sent": 0,
+        "scored_coverage": 0,
+        "score": 0
+      },
+      "failed_source_record_ids": [],
+      "all_checks_passed": true
+    },
+    "validation": {
+      "observations": 23544,
+      "expected_scored": 23337,
+      "actual_scored": 23337,
+      "maximum_absolute_score_difference": 0.0,
+      "mismatch_counts": {
+        "timestamp": 0,
+        "segment_id": 0,
+        "ready": 0,
+        "buffered_readings": 0,
+        "reset_reason": 0,
+        "status": 0,
+        "threshold_exceeded": 0,
+        "alert_active": 0,
+        "alert_episode_started": 0,
+        "simulated_notification": 0,
+        "real_notification_sent": 0,
+        "scored_coverage": 0,
+        "score": 0
+      },
+      "failed_source_record_ids": [],
+      "all_checks_passed": true
+    }
+  },
+  "single_request_audit": {
+    "observations": 75,
+    "expected_scored": 16,
+    "actual_scored": 16,
+    "maximum_absolute_score_difference": 0.0,
+    "mismatch_counts": {
+      "timestamp": 0,
+      "segment_id": 0,
+      "ready": 0,
+      "buffered_readings": 0,
+      "reset_reason": 0,
+      "status": 0,
+      "threshold_exceeded": 0,
+      "alert_active": 0,
+      "alert_episode_started": 0,
+      "simulated_notification": 0,
+      "real_notification_sent": 0,
+      "scored_coverage": 0,
+      "score": 0
+    },
+    "failed_source_record_ids": [],
+    "all_checks_passed": true
+  },
+  "cloud_to_edge_batch_http_timings": {
+    "request_count": 120,
+    "median_ms": 134.23560100000032,
+    "p95_ms": 238.18039929998065
+  },
+  "cloud_to_edge_single_http_timings": {
+    "request_count": 75,
+    "median_ms": 100.49829000001864,
+    "p95_ms": 112.55501099999492
+  },
+  "same_ct01_replay_population": true,
+  "replay_segments": [
+    "train_1",
+    "train_2",
+    "validation_85",
+    "validation_86",
+    "validation_87",
+    "validation_88"
+  ],
+  "test_input_rejected": true,
+  "region_summary": [
+    {
+      "partition": "train",
+      "region": "unreported",
+      "observations": 7114,
+      "scored": 6996,
+      "threshold_exceedances": 3,
+      "active_alert_observations": 0,
+      "simulated_notifications": 0,
+      "real_notifications": 0
+    },
+    {
+      "partition": "validation",
+      "region": "failure",
+      "observations": 8657,
+      "scored": 8598,
+      "threshold_exceedances": 8472,
+      "active_alert_observations": 8340,
+      "simulated_notifications": 56,
+      "real_notifications": 0
+    },
+    {
+      "partition": "validation",
+      "region": "unreported",
+      "observations": 8586,
+      "scored": 8527,
+      "threshold_exceedances": 783,
+      "active_alert_observations": 746,
+      "simulated_notifications": 12,
+      "real_notifications": 0
+    },
+    {
+      "partition": "validation",
+      "region": "warning_window",
+      "observations": 6301,
+      "scored": 6212,
+      "threshold_exceedances": 892,
+      "active_alert_observations": 9,
+      "simulated_notifications": 9,
+      "real_notifications": 0
+    }
+  ],
+  "replay_seconds": 39.48332829999981,
+  "hybrid_replay_parity_passed": true,
+  "cloud_http_status_counts": {
+    "200": 200,
+    "422": 1,
+    "404": 4
+  },
+  "azure_monitor_platform_metrics": {
+    "Percentage CPU": {
+      "status": "pending_or_no_data",
+      "points": 0,
+      "aggregation": "Average",
+      "value": null
+    },
+    "Network In Total": {
+      "status": "pending_or_no_data",
+      "points": 0,
+      "aggregation": "Total",
+      "value": null
+    },
+    "Network Out Total": {
+      "status": "pending_or_no_data",
+      "points": 0,
+      "aggregation": "Total",
+      "value": null
+    }
+  },
+  "local_container_cleanup_confirmed": true,
+  "vm_deallocation_confirmed": true,
+  "resource_group_retained": true,
+  "limitations": [
+    "Cloud experiment only: no production approval, no public API or durable stream state.",
+    "No cloud GPU was provisioned. Azure CPU VM is the replay client; all inference ran on the local CT01 GPU.",
+    "Development request payloads crossed an authenticated SSH tunnel; no held-out dataset was accessed.",
+    "Operator supplied GitHub Actions run URL; this notebook did not independently attest it.",
+    "Standard public IP with /32 SSH restriction; ACR public network endpoint requires authentication.",
+    "Cost estimate was compute only, not invoice or a hard ceiling. Retained disk, IP and ACR can incur charges.",
+    "Cloud HTTP timings include the reverse SSH hop and local GPU inference, unlike local CT01.",
+    "Azure Monitor host metrics may be pending; they are CPU VM metrics, not local GPU metrics."
+  ]
+}

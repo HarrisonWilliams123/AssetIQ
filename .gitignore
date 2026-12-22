@@ -158,3 +158,11 @@ Desktop.ini
 # Frontend dependencies (if added later)
 node_modules/
 .next/
+
+
+#SSH keys and credentials
+.ssh/
+*.pem
+*.key
+assetiq-az01
+assetiq-az01.pub
